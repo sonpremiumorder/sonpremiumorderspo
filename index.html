@@ -167,14 +167,14 @@
     <div class="security-box">
         <div class="security-icon">🌐</div>
         <div class="security-title" style="color:#0068ff;">
-            MỞ BẰNG TRÌNH DUYỆT NGOÀI
+            ĐANG CHUYỂN SANG TRÌNH DUYỆT
         </div>
         <div class="security-message">
-            Ứng dụng không hỗ trợ chạy trực tiếp trong trình duyệt Zalo.
+            Ứng dụng không chạy trong trình duyệt Zalo.
             <br><br>
-            Vui lòng mở liên kết này bằng Chrome, Safari hoặc trình duyệt mặc định để tiếp tục.
+            Hệ thống đang mở trực tiếp bằng trình duyệt mặc định của điện thoại.
         </div>
-        <a id="zalo-external-link" class="zalo-open-btn" href="#" target="_blank" rel="noopener noreferrer">
+        <a id="zalo-external-link" class="zalo-open-btn" href="#">
             Mở bằng trình duyệt
         </a>
         <div class="security-footer">
@@ -275,12 +275,27 @@
         }
     }
 
-    function getUrlFromHash() {
+    function extractSubUrlFromQueryOrHash() {
+        try {
+            const sp = new URLSearchParams(window.location.search || "");
+            const qSub = sp.get("sub") || sp.get("url") || sp.get("page") || sp.get("target") || "";
+            if (qSub && isGoogleScriptMacroUrl(qSub)) {
+                return qSub;
+            }
+        } catch (e) {}
+
         const h = window.location.hash || "";
-        const match = h.match(/#app=([A-Za-z0-9\-_]+)/);
-        if (!match) return "";
-        const decoded = decodeToken(match[1]);
-        return isGoogleScriptMacroUrl(decoded) ? decoded : "";
+        const mApp = h.match(/#app=([A-Za-z0-9\-_]+)/);
+        if (mApp) {
+            const decoded = decodeToken(mApp[1]);
+            if (isGoogleScriptMacroUrl(decoded)) return decoded;
+        }
+        const mUrl = h.match(/[#&](?:sub|url|page|target)=([^&]+)/i);
+        if (mUrl) {
+            const raw = decodeURIComponent(mUrl[1]);
+            if (isGoogleScriptMacroUrl(raw)) return raw;
+        }
+        return "";
     }
 
     function syncHashWithUrl(targetUrl, replaceOnly) {
@@ -304,11 +319,21 @@
         return ua.includes("zalo");
     }
 
+    function buildAndroidIntentUrl(rawUrl, packageName) {
+        const parsed = new URL(rawUrl);
+        const scheme = (parsed.protocol || "https:").replace(":", "");
+        const stripped = rawUrl.replace(/^https?:\/\//i, "");
+        const pkgPart = packageName ? "package=" + packageName + ";" : "";
+        const fallbackPart = "S.browser_fallback_url=" + encodeURIComponent(rawUrl) + ";";
+        return "intent://" + stripped + "#Intent;scheme=" + scheme + ";" + pkgPart + fallbackPart + "end";
+    }
+
     function triggerExternalBrowserRedirect() {
         const currentUrl = window.location.href;
-        if (zaloExternalLink) {
-            zaloExternalLink.href = currentUrl;
-        }
+        const ua = (navigator.userAgent || "").toLowerCase();
+        const isAndroid = ua.includes("android");
+        const isIOS = /iphone|ipad|ipod/.test(ua);
+
         if (frame) {
             frame.removeAttribute("src");
             frame.src = "about:blank";
@@ -318,16 +343,52 @@
             zaloScreen.classList.add("active");
         }
 
-        const ua = (navigator.userAgent || "").toLowerCase();
-        const isAndroid = ua.includes("android");
-        const isIOS = /iphone|ipad|ipod/.test(ua);
+        const primaryUrl = isAndroid
+            ? buildAndroidIntentUrl(currentUrl, "")
+            : currentUrl;
+
+        if (zaloExternalLink) {
+            zaloExternalLink.href = primaryUrl;
+            if (!isAndroid) {
+                zaloExternalLink.setAttribute("target", "_blank");
+                zaloExternalLink.setAttribute("rel", "noopener noreferrer");
+            }
+        }
 
         if (isAndroid) {
-            const stripped = currentUrl.replace(/^https?:\/\//i, "");
-            const intentUrl = "intent://" + stripped + "#Intent;scheme=https;package=com.android.chrome;end";
-            window.location.href = intentUrl;
+            try {
+                window.location.replace(buildAndroidIntentUrl(currentUrl, ""));
+            } catch (e) {
+                window.location.href = buildAndroidIntentUrl(currentUrl, "");
+            }
+            setTimeout(function () {
+                if (document.visibilityState === "visible") {
+                    try {
+                        window.location.href = buildAndroidIntentUrl(currentUrl, "com.android.chrome");
+                    } catch (e2) {}
+                }
+            }, 450);
         } else if (isIOS) {
-            window.location.href = "x-safari-" + currentUrl;
+            const safariSchemeUrl = currentUrl.replace(/^https:\/\//i, "x-safari-https://").replace(/^http:\/\//i, "x-safari-http://");
+            try {
+                const a = document.createElement("a");
+                a.href = safariSchemeUrl;
+                a.rel = "noopener noreferrer";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (e) {}
+            setTimeout(function () {
+                if (document.visibilityState === "visible") {
+                    try {
+                        window.open(currentUrl, "_blank", "noopener,noreferrer");
+                    } catch (e2) {}
+                }
+            }, 450);
+        } else {
+            try {
+                window.open(currentUrl, "_blank", "noopener,noreferrer");
+            } catch (e) {}
         }
     }
 
@@ -343,6 +404,29 @@
         frame.src = cleanUrl;
     }
 
+    function extractUrlFromMessageData(data) {
+        if (!data) return "";
+        if (typeof data === "string") {
+            if (isGoogleScriptMacroUrl(data)) return data;
+            try {
+                const parsedObj = JSON.parse(data);
+                return extractUrlFromMessageData(parsedObj);
+            } catch (e) {
+                return "";
+            }
+        }
+        if (typeof data === "object") {
+            const keys = ["url", "targetUrl", "href", "link", "saleUrl", "taskUrl", "subUrl", "webUrl", "redirectUrl"];
+            for (let i = 0; i < keys.length; i++) {
+                const val = data[keys[i]];
+                if (typeof val === "string" && isGoogleScriptMacroUrl(val)) {
+                    return val;
+                }
+            }
+        }
+        return "";
+    }
+
     window.open = function (url) {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return null;
         if (url && isGoogleScriptMacroUrl(url)) {
@@ -353,34 +437,23 @@
     };
 
     window.addEventListener("message", function (e) {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser() || !e || !e.data) return;
-        const d = e.data;
-        const candidateUrl =
-            (typeof d === "string" && isGoogleScriptMacroUrl(d) ? d : "") ||
-            (d && typeof d.url === "string" && isGoogleScriptMacroUrl(d.url) ? d.url : "") ||
-            (d && typeof d.targetUrl === "string" && isGoogleScriptMacroUrl(d.targetUrl) ? d.targetUrl : "") ||
-            (d && typeof d.href === "string" && isGoogleScriptMacroUrl(d.href) ? d.href : "");
-
+        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser() || !e) return;
+        const candidateUrl = extractUrlFromMessageData(e.data);
         if (candidateUrl && candidateUrl !== activeAppUrl) {
             loadIntoFrame(candidateUrl, { updateHash: true });
         }
     });
 
-    window.addEventListener("hashchange", function () {
+    function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const hashUrl = getUrlFromHash() || WEB_GOC_URL;
-        if (hashUrl !== activeAppUrl) {
-            loadIntoFrame(hashUrl, { updateHash: false });
+        const subUrl = extractSubUrlFromQueryOrHash() || WEB_GOC_URL;
+        if (subUrl !== activeAppUrl) {
+            loadIntoFrame(subUrl, { updateHash: false });
         }
-    });
+    }
 
-    window.addEventListener("popstate", function () {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const hashUrl = getUrlFromHash() || WEB_GOC_URL;
-        if (hashUrl !== activeAppUrl) {
-            loadIntoFrame(hashUrl, { updateHash: false });
-        }
-    });
+    window.addEventListener("hashchange", handleRouteChange);
+    window.addEventListener("popstate", handleRouteChange);
 
     function isAlreadyLocked() {
         try {
@@ -443,7 +516,7 @@
             alert(
                 "SƠN PREMIUM ORDER\n\n" +
                 "CẢNH BÁO BẢO MẬT!\n\n" +
-                "Hệ thống phát hiện hành vi truy cập bất thường " +
+                "Hệ thống phát hiện hành vi truy cập công cụ nhà phát triển " +
                 "Phiên truy cập đã bị khóa."
             );
         }
@@ -480,7 +553,7 @@
     } else if (isDesktop && isAlreadyLocked()) {
         showWarning(true);
     } else {
-        const initialUrl = getUrlFromHash() || WEB_GOC_URL;
+        const initialUrl = extractSubUrlFromQueryOrHash() || WEB_GOC_URL;
         loadIntoFrame(initialUrl, { updateHash: initialUrl !== WEB_GOC_URL, replaceState: true });
     }
 
