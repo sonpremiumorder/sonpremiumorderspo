@@ -404,13 +404,13 @@
     referrerpolicy="strict-origin-when-cross-origin">
 </iframe>
 
-<button type="button" id="quick-switch-bubble" title="Chuyển nhanh giữa Web 1 và Web 2" aria-label="Chuyển đổi qua lại giữa 2 web">
+<button type="button" id="quick-switch-bubble" title="Chuyển nhanh giữa DV1 và DV2" aria-label="Chuyển đổi qua lại giữa DV1 và DV2">
     <img
         class="bubble-logo"
         src="https://res.cloudinary.com/up5fii63/image/upload/f_auto,q_auto/z6434123728397_464b23beae327e550a4bd02503d46351-photoaidcom-cropped_lzie7l"
         alt="SPO">
-    <span class="bubble-text" id="bubble-target-label">Sang Web 2</span>
-    <span class="bubble-tag" id="bubble-current-badge">Web 1</span>
+    <span class="bubble-text" id="bubble-target-label">DV2</span>
+    <span class="bubble-tag" id="bubble-current-badge">DV1</span>
 </button>
 
 <div id="zalo-block-screen">
@@ -466,29 +466,29 @@
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
     const VERCEL_SHELL_ORIGIN = "https://sonpremiumorderspo.vercel.app";
 
-    // Target URL: https://script.google.com/macros/s/AKfycbyCDRiGQ_5Q8cyn13uRdSoUuPVhkF1tmTJBuiI2Z6NDbPvU6C7Xd8NqhqVH8Et68acR_Q/exec
+    // Target URL: https://script.google.com/macros/s/AKfycbw82mptj3dd1DoDanjKuK9igW_9pBPI75FeqStgBY0sclT-giewMX-0YyWVcVc_AWq6Tg/exec
     const _c1 = {
         key: 7,
         data: [
-            100, 100, 116, 100, 117, 110, 119, 115, 41, 96, 104, 104, 96, 107, 98, 41,
-            100, 104, 106, 40, 106, 102, 100, 117, 104, 116, 40, 116, 40, 70, 76, 97,
-            126, 100
+            100, 126, 97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106,
+            104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116,
+            40, 40, 61, 119, 115, 111
         ]
     };
     const _c2 = {
         key: 11,
         data: [
-            84, 83, 122, 69, 95, 111, 110, 66, 95, 125, 122, 69, 60, 108, 122, 89,
-            105, 86, 127, 99, 69, 91, 103, 92, 126, 79, 77, 58, 102, 95, 65, 73,
-            126, 98
+            108, 127, 88, 122, 110, 77, 62, 120, 108, 92, 84, 108, 98, 50, 64, 126,
+            64, 97, 101, 106, 79, 100, 79, 58, 111, 111, 56, 97, 127, 123, 102, 57,
+            51, 124, 105
         ]
     };
     const _c3 = {
         key: 13,
         data: [
-            124, 63, 39, 100, 36, 107, 95, 83, 59, 67, 67, 91, 68, 69, 115, 83, 101,
-            124, 93, 91, 66, 58, 85, 89, 37, 101, 124, 125, 124, 69, 85, 92, 124, 82,
-            104, 124, 104, 110
+            110, 104, 117, 104, 34, 106, 89, 59, 124, 90, 76, 82, 110, 91, 110, 91,
+            90, 116, 84, 61, 32, 85, 64, 122, 104, 100, 106, 32, 89, 97, 110, 126,
+            61, 84, 79
         ]
     };
 
@@ -586,10 +586,10 @@
         }
         const nextChoice = current === "1" ? "2" : "1";
         if (bubbleCurrentBadge) {
-            bubbleCurrentBadge.textContent = "Web " + current;
+            bubbleCurrentBadge.textContent = "DV" + current;
         }
         if (bubbleTargetLabel) {
-            bubbleTargetLabel.textContent = "Sang Web " + nextChoice;
+            bubbleTargetLabel.textContent = "DV" + nextChoice;
         }
         bubbleEl.classList.add("active");
     }
@@ -693,6 +693,20 @@
         }
     }
 
+    function loadFrameUrl(targetUrl, forceReload) {
+        if (!frame || !targetUrl) return;
+        if (forceReload) {
+            frame.src = "about:blank";
+            requestAnimationFrame(function () {
+                if (!violationDetected && !isAlreadyLocked() && frame) {
+                    frame.src = targetUrl;
+                }
+            });
+        } else {
+            frame.src = targetUrl;
+        }
+    }
+
     function openServiceByChoice(choice, options) {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
         const val = String(choice || "").trim();
@@ -709,18 +723,18 @@
         if (opts.updateHash !== false) {
             syncHashWithUrl(targetUrl, !!opts.replaceState);
         }
-        frame.src = targetUrl;
+        loadFrameUrl(targetUrl, !!opts.forceReload);
     }
 
     if (btnChoice1) {
         btnChoice1.addEventListener("click", function () {
-            openServiceByChoice("1", { updateHash: true });
+            openServiceByChoice("1", { updateHash: true, forceReload: true });
         });
     }
 
     if (btnChoice2) {
         btnChoice2.addEventListener("click", function () {
-            openServiceByChoice("2", { updateHash: true });
+            openServiceByChoice("2", { updateHash: true, forceReload: true });
         });
     }
 
@@ -731,7 +745,7 @@
             if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
             const current = activeChoice || getChoiceByUrl(activeAppUrl || getUrlFromHash()) || "1";
             const nextChoice = current === "1" ? "2" : "1";
-            openServiceByChoice(nextChoice, { updateHash: true });
+            openServiceByChoice(nextChoice, { updateHash: true, forceReload: true });
         });
     }
 
@@ -744,7 +758,7 @@
         }
         if (hashUrl !== activeAppUrl) {
             const choice = getChoiceByUrl(hashUrl) || "1";
-            openServiceByChoice(choice, { updateHash: false });
+            openServiceByChoice(choice, { updateHash: false, forceReload: true });
         }
     }
 
