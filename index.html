@@ -57,6 +57,16 @@
             text-align: center;
         }
 
+        .hub-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            object-fit: cover;
+            margin: 0 auto 12px;
+            display: block;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+        }
+
         .hub-badge {
             display: inline-block;
             padding: 6px 14px;
@@ -292,6 +302,10 @@
 
 <div id="service-hub">
     <div class="hub-card">
+        <img
+            class="hub-logo"
+            src="https://res.cloudinary.com/up5fii63/image/upload/f_auto,q_auto/z6434123728397_464b23beae327e550a4bd02503d46351-photoaidcom-cropped_lzie7l"
+            alt="Logo SƠN PREMIUM ORDER">
         <div class="hub-badge">DỊCH VỤ TỔNG</div>
         <div class="hub-title">DỊCH VỤ TỔNG</div>
         <div class="hub-subtitle">Vui lòng chọn mục bạn muốn truy cập</div>
@@ -377,9 +391,31 @@
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
     const VERCEL_SHELL_ORIGIN = "https://sonpremiumorderspo.vercel.app";
 
-    const _c1 = { key: 7, data: [97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106, 104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116, 40, 40, 61, 116, 119, 115, 115, 111] };
-    const _c2 = { key: 11, data: [99, 69, 106, 96, 100, 67, 79, 68, 126, 92, 103, 101, 120, 100, 123, 98, 97, 61, 90, 111, 65, 105, 57, 94, 96, 89, 65, 122, 57, 108, 61, 109, 95, 71, 124, 105, 104, 114] };
-    const _c3 = { key: 13, data: [110, 104, 117, 104, 34, 122, 69, 62, 89, 88, 99, 105, 60, 76, 101, 75, 94, 84, 97, 92, 58, 66, 107, 103, 124, 53, 63, 66, 74, 84, 90, 56, 93, 71, 62, 64, 123, 63] };
+    // Encoded from: https://script.google.com/macros/s/AKfycbyCDRiGQ_5Q8cyn13uRdSoUuPVhkF1tmTJBuiI2Z6NDbPvU6C7Xd8NqhqVH8Et68acR_Q/exec
+    const _c1 = {
+        key: 7,
+        data: [
+            100, 126, 97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106,
+            104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116,
+            40, 40, 116, 119, 115, 115
+        ]
+    };
+    const _c2 = {
+        key: 11,
+        data: [
+            98, 126, 73, 65, 95, 102, 58, 77, 99, 93, 91, 126, 68, 111, 88, 121, 94, 56,
+            58, 101, 114, 104, 51, 90, 62, 84, 90, 76, 66, 89, 79, 72, 114, 105, 110, 104,
+            110, 114
+        ]
+    };
+    const _c3 = {
+        key: 13,
+        data: [
+            110, 104, 124, 104, 82, 124, 92, 69, 85, 69, 124, 125, 124, 101, 37, 89, 85,
+            58, 66, 91, 93, 124, 101, 83, 115, 69, 68, 91, 67, 67, 59, 83, 95, 107, 36,
+            100, 39, 63, 124
+        ]
+    };
 
     const _p1 = { key: 17, data: [90, 80, 62, 98, 62, 98, 126, 99, 114, 112, 124, 62, 124, 126, 114, 63, 116, 125, 118, 126, 126, 118, 63, 101, 97, 120, 99, 114, 98, 62, 62, 43, 98, 97, 101, 101, 121] };
     const _p2 = { key: 19, data: [67, 91, 114, 33, 36, 81, 91, 94, 37, 106, 84, 75, 74, 122, 67, 62, 90, 76, 125, 127, 103, 126, 87, 65, 71, 62, 123, 75, 62, 98, 116, 86, 100, 113, 112, 106, 117] };
