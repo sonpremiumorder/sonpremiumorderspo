@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="180x180" href="https://res.cloudinary.com/up5fii63/image/upload/f_auto,q_auto/z6434123728397_464b23beae327e550a4bd02503d46351-photoaidcom-cropped_lzie7l">
     <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/up5fii63/image/upload/f_auto,q_auto/z6434123728397_464b23beae327e550a4bd02503d46351-photoaidcom-cropped_lzie7l">
     <style>
-- {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -129,7 +129,7 @@
 <iframe
     id="app-frame"
     title="SƠN PREMIUM ORDER"
-    allow="camera; microphone; geolocation"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
     referrerpolicy="strict-origin-when-cross-origin">
 </iframe>
 
@@ -165,39 +165,9 @@
 (function () {
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
 
-    // Địa chỉ ứng dụng được mã hóa thành 3 phần
-    const _m1 = {
-        key: 7,
-        data: [
-            97, 76, 70, 40, 116, 40, 116, 104,
-            117, 100, 102, 106, 40, 106, 104, 100,
-            41, 98, 107, 96, 104, 104, 96, 41,
-            115, 119, 110, 117, 100, 116, 40, 40,
-            61, 116, 119, 115, 115, 111
-        ]
-    };
-
-    const _m2 = {
-        key: 11,
-        data: [
-            111, 79, 96, 96, 101, 126, 65, 68,
-            115, 82, 62, 77, 78, 96, 127, 103,
-            50, 77, 93, 63, 74, 98, 125, 113,
-            69, 82, 97, 98, 56, 58, 69, 74,
-            38, 92, 124, 105, 104, 114
-        ]
-    };
-
-    const _m3 = {
-        key: 13,
-        data: [
-            110, 104, 117, 104, 34, 76, 66, 119,
-            127, 57, 72, 127, 122, 74, 71, 106,
-            123, 78, 110, 73, 79, 116, 116, 117,
-            123, 110, 125, 74, 65, 95, 94, 124,
-            103, 122, 56, 125, 90, 120
-        ]
-    };
+    const _g1 = { key: 7, data: [97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106, 104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116, 40, 40, 61, 116, 119, 115, 115, 111] };
+    const _g2 = { key: 11, data: [99, 69, 106, 96, 100, 67, 79, 68, 126, 92, 103, 101, 120, 100, 123, 98, 97, 61, 90, 111, 65, 105, 57, 94, 96, 89, 65, 122, 57, 108, 61, 109, 95, 71, 124, 105, 104, 114] };
+    const _g3 = { key: 13, data: [110, 104, 117, 104, 34, 122, 69, 62, 89, 88, 99, 105, 60, 76, 101, 75, 94, 84, 97, 92, 58, 66, 107, 103, 124, 53, 63, 66, 74, 84, 90, 56, 93, 71, 62, 64, 123, 63] };
 
     function _giaiMaPhan(part) {
         return part.data
@@ -205,6 +175,8 @@
             .reverse()
             .join("");
     }
+
+    const WEB_GOC_URL = _giaiMaPhan(_g1) + _giaiMaPhan(_g2) + _giaiMaPhan(_g3);
 
     const frame = document.getElementById("app-frame");
     const lockScreen = document.getElementById("security-lock");
@@ -216,6 +188,45 @@
     let violationDetected = false;
     let warningShown = false;
     let monitorTimer = null;
+
+    function isGoogleScriptMacroUrl(rawUrl) {
+        try {
+            const parsed = new URL(String(rawUrl || ""), window.location.href);
+            return parsed.hostname === "script.google.com" && /\/macros\/s\/[^/]+\/exec/i.test(parsed.pathname);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function loadIntoFrame(urlToLoad) {
+        if (violationDetected || isAlreadyLocked() || !frame) return;
+        const cleanUrl = String(urlToLoad || "").trim();
+        if (!cleanUrl) return;
+        frame.src = cleanUrl;
+    }
+
+    window.open = function (url) {
+        if (violationDetected || isAlreadyLocked()) return null;
+        if (url && isGoogleScriptMacroUrl(url)) {
+            loadIntoFrame(url);
+            return frame.contentWindow;
+        }
+        return null;
+    };
+
+    window.addEventListener("message", function (e) {
+        if (violationDetected || isAlreadyLocked() || !e || !e.data) return;
+        const d = e.data;
+        const candidateUrl =
+            (typeof d === "string" && isGoogleScriptMacroUrl(d) ? d : "") ||
+            (d && typeof d.url === "string" && isGoogleScriptMacroUrl(d.url) ? d.url : "") ||
+            (d && typeof d.targetUrl === "string" && isGoogleScriptMacroUrl(d.targetUrl) ? d.targetUrl : "") ||
+            (d && typeof d.href === "string" && isGoogleScriptMacroUrl(d.href) ? d.href : "");
+
+        if (candidateUrl) {
+            loadIntoFrame(candidateUrl);
+        }
+    });
 
     function isAlreadyLocked() {
         try {
@@ -312,12 +323,8 @@
 
     if (isDesktop && isAlreadyLocked()) {
         showWarning(true);
-    } else if (frame) {
-        const _link =
-            _giaiMaPhan(_m1) +
-            _giaiMaPhan(_m2) +
-            _giaiMaPhan(_m3);
-        frame.src = _link;
+    } else {
+        loadIntoFrame(WEB_GOC_URL);
     }
 
     if (isDesktop) {
