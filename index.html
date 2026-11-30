@@ -186,6 +186,64 @@
             display: block;
         }
 
+        #quick-switch-bubble {
+            display: none;
+            position: fixed;
+            left: calc(14px + env(safe-area-inset-left, 0px));
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            z-index: 9000;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1.5px solid rgba(0, 104, 255, 0.28);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+        }
+
+        #quick-switch-bubble.active {
+            display: inline-flex;
+        }
+
+        #quick-switch-bubble:hover {
+            transform: translateY(-1px);
+            border-color: #0068ff;
+            box-shadow: 0 10px 28px rgba(0, 104, 255, 0.22);
+        }
+
+        #quick-switch-bubble:active {
+            transform: scale(0.96);
+        }
+
+        .bubble-logo {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .bubble-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #16181d;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .bubble-tag {
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: #eef4ff;
+            color: #0068ff;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
         @supports not (height: 100dvh) {
             #app-frame {
                 height: 100vh;
@@ -198,6 +256,14 @@
             select,
             button {
                 font-size: 16px !important;
+            }
+
+            .bubble-text {
+                font-size: 12px !important;
+            }
+
+            .bubble-tag {
+                font-size: 11px !important;
             }
         }
 
@@ -338,6 +404,15 @@
     referrerpolicy="strict-origin-when-cross-origin">
 </iframe>
 
+<button type="button" id="quick-switch-bubble" title="Chuyển nhanh giữa Web 1 và Web 2" aria-label="Chuyển đổi qua lại giữa 2 web">
+    <img
+        class="bubble-logo"
+        src="https://res.cloudinary.com/up5fii63/image/upload/f_auto,q_auto/z6434123728397_464b23beae327e550a4bd02503d46351-photoaidcom-cropped_lzie7l"
+        alt="SPO">
+    <span class="bubble-text" id="bubble-target-label">Sang Web 2</span>
+    <span class="bubble-tag" id="bubble-current-badge">Web 1</span>
+</button>
+
 <div id="zalo-block-screen">
     <div class="security-box">
         <div class="security-icon">🌐</div>
@@ -391,29 +466,29 @@
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
     const VERCEL_SHELL_ORIGIN = "https://sonpremiumorderspo.vercel.app";
 
-    // Encoded from: https://script.google.com/macros/s/AKfycbyCDRiGQ_5Q8cyn13uRdSoUuPVhkF1tmTJBuiI2Z6NDbPvU6C7Xd8NqhqVH8Et68acR_Q/exec
+    // Target URL: https://script.google.com/macros/s/AKfycbyCDRiGQ_5Q8cyn13uRdSoUuPVhkF1tmTJBuiI2Z6NDbPvU6C7Xd8NqhqVH8Et68acR_Q/exec
     const _c1 = {
         key: 7,
         data: [
-            100, 126, 97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106,
-            104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116,
-            40, 40, 116, 119, 115, 115
+            100, 100, 116, 100, 117, 110, 119, 115, 41, 96, 104, 104, 96, 107, 98, 41,
+            100, 104, 106, 40, 106, 102, 100, 117, 104, 116, 40, 116, 40, 70, 76, 97,
+            126, 100
         ]
     };
     const _c2 = {
         key: 11,
         data: [
-            98, 126, 73, 65, 95, 102, 58, 77, 99, 93, 91, 126, 68, 111, 88, 121, 94, 56,
-            58, 101, 114, 104, 51, 90, 62, 84, 90, 76, 66, 89, 79, 72, 114, 105, 110, 104,
-            110, 114
+            84, 83, 122, 69, 95, 111, 110, 66, 95, 125, 122, 69, 60, 108, 122, 89,
+            105, 86, 127, 99, 69, 91, 103, 92, 126, 79, 77, 58, 102, 95, 65, 73,
+            126, 98
         ]
     };
     const _c3 = {
         key: 13,
         data: [
-            110, 104, 124, 104, 82, 124, 92, 69, 85, 69, 124, 125, 124, 101, 37, 89, 85,
-            58, 66, 91, 93, 124, 101, 83, 115, 69, 68, 91, 67, 67, 59, 83, 95, 107, 36,
-            100, 39, 63, 124
+            124, 63, 39, 100, 36, 107, 95, 83, 59, 67, 67, 91, 68, 69, 115, 83, 101,
+            124, 93, 91, 66, 58, 85, 89, 37, 101, 124, 125, 124, 69, 85, 92, 124, 82,
+            104, 124, 104, 110
         ]
     };
 
@@ -435,6 +510,9 @@
     const btnChoice1 = document.getElementById("btn-choice-1");
     const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
+    const bubbleEl = document.getElementById("quick-switch-bubble");
+    const bubbleTargetLabel = document.getElementById("bubble-target-label");
+    const bubbleCurrentBadge = document.getElementById("bubble-current-badge");
     const zaloScreen = document.getElementById("zalo-block-screen");
     const zaloExternalLink = document.getElementById("zalo-external-link");
     const lockScreen = document.getElementById("security-lock");
@@ -447,11 +525,18 @@
     let warningShown = false;
     let monitorTimer = null;
     let activeAppUrl = "";
+    let activeChoice = "";
 
     function getUrlByChoice(choice) {
         const val = String(choice || "").trim();
         if (val === "1") return LINK_WEB_CHINH;
         if (val === "2") return LINK_WEB_PHU;
+        return "";
+    }
+
+    function getChoiceByUrl(targetUrl) {
+        if (targetUrl === LINK_WEB_PHU) return "2";
+        if (targetUrl === LINK_WEB_CHINH) return "1";
         return "";
     }
 
@@ -492,6 +577,23 @@
         }
     }
 
+    function updateSwitchBubble(choice) {
+        if (!bubbleEl) return;
+        const current = String(choice || "").trim();
+        if (current !== "1" && current !== "2") {
+            bubbleEl.classList.remove("active");
+            return;
+        }
+        const nextChoice = current === "1" ? "2" : "1";
+        if (bubbleCurrentBadge) {
+            bubbleCurrentBadge.textContent = "Web " + current;
+        }
+        if (bubbleTargetLabel) {
+            bubbleTargetLabel.textContent = "Sang Web " + nextChoice;
+        }
+        bubbleEl.classList.add("active");
+    }
+
     function isZaloInAppBrowser() {
         const ua = (navigator.userAgent || "").toLowerCase();
         return ua.includes("zalo");
@@ -519,6 +621,9 @@
             frame.classList.remove("active");
             frame.removeAttribute("src");
             frame.src = "about:blank";
+        }
+        if (bubbleEl) {
+            bubbleEl.classList.remove("active");
         }
         if (zaloScreen) {
             zaloScreen.classList.add("active");
@@ -575,9 +680,13 @@
 
     function showServiceHub() {
         activeAppUrl = "";
+        activeChoice = "";
         if (frame) {
             frame.classList.remove("active");
             frame.removeAttribute("src");
+        }
+        if (bubbleEl) {
+            bubbleEl.classList.remove("active");
         }
         if (hubEl) {
             hubEl.classList.remove("hidden");
@@ -586,14 +695,17 @@
 
     function openServiceByChoice(choice, options) {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const targetUrl = getUrlByChoice(choice);
+        const val = String(choice || "").trim();
+        const targetUrl = getUrlByChoice(val);
         if (!targetUrl || !frame) return;
         const opts = options || {};
         activeAppUrl = targetUrl;
+        activeChoice = val;
         if (hubEl) {
             hubEl.classList.add("hidden");
         }
         frame.classList.add("active");
+        updateSwitchBubble(val);
         if (opts.updateHash !== false) {
             syncHashWithUrl(targetUrl, !!opts.replaceState);
         }
@@ -612,6 +724,17 @@
         });
     }
 
+    if (bubbleEl) {
+        bubbleEl.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+            const current = activeChoice || getChoiceByUrl(activeAppUrl || getUrlFromHash()) || "1";
+            const nextChoice = current === "1" ? "2" : "1";
+            openServiceByChoice(nextChoice, { updateHash: true });
+        });
+    }
+
     function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
         const hashUrl = getUrlFromHash();
@@ -620,7 +743,7 @@
             return;
         }
         if (hashUrl !== activeAppUrl) {
-            const choice = hashUrl === LINK_WEB_PHU ? "2" : "1";
+            const choice = getChoiceByUrl(hashUrl) || "1";
             openServiceByChoice(choice, { updateHash: false });
         }
     }
@@ -654,6 +777,10 @@
         if (hubEl) {
             hubEl.classList.add("hidden");
             hubEl.remove();
+        }
+        if (bubbleEl) {
+            bubbleEl.classList.remove("active");
+            bubbleEl.remove();
         }
         const currentFrame = document.getElementById("app-frame") || frame;
         if (currentFrame) {
@@ -732,7 +859,7 @@
     } else {
         const initialUrl = getUrlFromHash();
         if (initialUrl) {
-            const initialChoice = initialUrl === LINK_WEB_PHU ? "2" : "1";
+            const initialChoice = getChoiceByUrl(initialUrl) || "1";
             openServiceByChoice(initialChoice, { updateHash: false });
         } else {
             showServiceHub();
