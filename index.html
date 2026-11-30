@@ -31,8 +31,138 @@
             inset: 0;
         }
 
+        #service-hub {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #f5f5f5;
+            overflow-y: auto;
+        }
+
+        #service-hub.hidden {
+            display: none;
+        }
+
+        .hub-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 28px 22px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .hub-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #eef4ff;
+            color: #0068ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+        }
+
+        .hub-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #16181d;
+            margin-bottom: 8px;
+        }
+
+        .hub-subtitle {
+            font-size: 14px;
+            color: #606570;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .service-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px 18px;
+            border-radius: 16px;
+            border: 1.5px solid #e4e7ec;
+            background: #ffffff;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+        }
+
+        .service-btn:hover {
+            transform: translateY(-1px);
+            border-color: #0068ff;
+            background: #f9fbff;
+            box-shadow: 0 6px 18px rgba(0, 104, 255, 0.10);
+        }
+
+        .service-btn:active {
+            transform: scale(0.99);
+        }
+
+        .service-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .service-step {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0068ff;
+        }
+
+        .service-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #16181d;
+            line-height: 1.35;
+        }
+
+        .service-arrow {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: #f2f4f7;
+            color: #16181d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .service-btn:hover .service-arrow {
+            background: #0068ff;
+            color: #ffffff;
+        }
+
+        .hub-footer {
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid #eeeeee;
+            font-size: 12px;
+            color: #888888;
+        }
+
         #app-frame {
-            display: block;
+            display: none;
             width: 100%;
             height: 100%;
             height: 100dvh;
@@ -40,6 +170,10 @@
             background: transparent;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
+        }
+
+        #app-frame.active {
+            display: block;
         }
 
         @supports not (height: 100dvh) {
@@ -156,6 +290,33 @@
 
 <body>
 
+<div id="service-hub">
+    <div class="hub-card">
+        <div class="hub-badge">DỊCH VỤ TỔNG</div>
+        <div class="hub-title">DỊCH VỤ TỔNG</div>
+        <div class="hub-subtitle">Vui lòng chọn mục bạn muốn truy cập</div>
+        <div class="service-list">
+            <button type="button" class="service-btn" id="btn-choice-1" data-choice="1">
+                <div class="service-left">
+                    <span class="service-step">Lựa chọn 1</span>
+                    <span class="service-name">Sơn Premium Order</span>
+                </div>
+                <span class="service-arrow">›</span>
+            </button>
+            <button type="button" class="service-btn" id="btn-choice-2" data-choice="2">
+                <div class="service-left">
+                    <span class="service-step">Lựa chọn 2</span>
+                    <span class="service-name">Nhiệm Vụ Đặt Sale kiếm 🌾</span>
+                </div>
+                <span class="service-arrow">›</span>
+            </button>
+        </div>
+        <div class="hub-footer">
+            SƠN PREMIUM ORDER · DỊCH VỤ TỔNG
+        </div>
+    </div>
+</div>
+
 <iframe
     id="app-frame"
     title="SƠN PREMIUM ORDER"
@@ -216,24 +377,27 @@
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
     const VERCEL_SHELL_ORIGIN = "https://sonpremiumorderspo.vercel.app";
 
-    const _g1 = { key: 7, data: [97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106, 104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116, 40, 40, 61, 116, 119, 115, 115, 111] };
-    const _g2 = { key: 11, data: [99, 69, 106, 96, 100, 67, 79, 68, 126, 92, 103, 101, 120, 100, 123, 98, 97, 61, 90, 111, 65, 105, 57, 94, 96, 89, 65, 122, 57, 108, 61, 109, 95, 71, 124, 105, 104, 114] };
-    const _g3 = { key: 13, data: [110, 104, 117, 104, 34, 122, 69, 62, 89, 88, 99, 105, 60, 76, 101, 75, 94, 84, 97, 92, 58, 66, 107, 103, 124, 53, 63, 66, 74, 84, 90, 56, 93, 71, 62, 64, 123, 63] };
+    const _c1 = { key: 7, data: [97, 76, 70, 40, 116, 40, 116, 104, 117, 100, 102, 106, 40, 106, 104, 100, 41, 98, 107, 96, 104, 104, 96, 41, 115, 119, 110, 117, 100, 116, 40, 40, 61, 116, 119, 115, 115, 111] };
+    const _c2 = { key: 11, data: [99, 69, 106, 96, 100, 67, 79, 68, 126, 92, 103, 101, 120, 100, 123, 98, 97, 61, 90, 111, 65, 105, 57, 94, 96, 89, 65, 122, 57, 108, 61, 109, 95, 71, 124, 105, 104, 114] };
+    const _c3 = { key: 13, data: [110, 104, 117, 104, 34, 122, 69, 62, 89, 88, 99, 105, 60, 76, 101, 75, 94, 84, 97, 92, 58, 66, 107, 103, 124, 53, 63, 66, 74, 84, 90, 56, 93, 71, 62, 64, 123, 63] };
 
     const _p1 = { key: 17, data: [90, 80, 62, 98, 62, 98, 126, 99, 114, 112, 124, 62, 124, 126, 114, 63, 116, 125, 118, 126, 126, 118, 63, 101, 97, 120, 99, 114, 98, 62, 62, 43, 98, 97, 101, 101, 121] };
     const _p2 = { key: 19, data: [67, 91, 114, 33, 36, 81, 91, 94, 37, 106, 84, 75, 74, 122, 67, 62, 90, 76, 125, 127, 103, 126, 87, 65, 71, 62, 123, 75, 62, 98, 116, 86, 100, 113, 112, 106, 117] };
     const _p3 = { key: 23, data: [116, 114, 111, 114, 56, 91, 109, 97, 122, 77, 77, 88, 126, 115, 99, 102, 95, 114, 71, 101, 82, 127, 102, 90, 36, 68, 68, 72, 64, 38, 58, 117, 92, 125, 115, 64, 125, 126] };
 
-    function _giaiMaPhan(part) {
+    function _gm(part) {
         return part.data
             .map(code => String.fromCharCode(code ^ part.key))
             .reverse()
             .join("");
     }
 
-    const WEB_GOC_URL = _giaiMaPhan(_g1) + _giaiMaPhan(_g2) + _giaiMaPhan(_g3);
-    const WEB_PHU_SALE_URL = _giaiMaPhan(_p1) + _giaiMaPhan(_p2) + _giaiMaPhan(_p3);
+    const LINK_WEB_CHINH = _gm(_c1) + _gm(_c2) + _gm(_c3);
+    const LINK_WEB_PHU = _gm(_p1) + _gm(_p2) + _gm(_p3);
 
+    const hubEl = document.getElementById("service-hub");
+    const btnChoice1 = document.getElementById("btn-choice-1");
+    const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
     const zaloScreen = document.getElementById("zalo-block-screen");
     const zaloExternalLink = document.getElementById("zalo-external-link");
@@ -248,89 +412,37 @@
     let monitorTimer = null;
     let activeAppUrl = "";
 
-    function encodeToken(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) {
-            bin += String.fromCharCode(bytes[i]);
-        }
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    function getUrlByChoice(choice) {
+        const val = String(choice || "").trim();
+        if (val === "1") return LINK_WEB_CHINH;
+        if (val === "2") return LINK_WEB_PHU;
+        return "";
     }
 
-    function decodeToken(token) {
-        try {
-            let b64 = String(token || "").replace(/-/g, "+").replace(/_/g, "/");
-            while (b64.length % 4) b64 += "=";
-            const bin = atob(b64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) {
-                bytes[i] = bin.charCodeAt(i);
-            }
-            return new TextDecoder().decode(bytes);
-        } catch (e) {
-            return "";
-        }
+    function getHashByUrl(targetUrl) {
+        if (targetUrl === LINK_WEB_CHINH) return "#1";
+        if (targetUrl === LINK_WEB_PHU) return "#2";
+        return "";
+    }
+
+    function getUrlFromHash() {
+        const h = (window.location.hash || "").trim();
+        if (h === "#1") return LINK_WEB_CHINH;
+        if (h === "#2") return LINK_WEB_PHU;
+        return "";
     }
 
     function getCanonicalShellUrl(targetUrl) {
         const base = window.location.origin === VERCEL_SHELL_ORIGIN
             ? (VERCEL_SHELL_ORIGIN + "/")
             : (window.location.origin + window.location.pathname);
-        if (!targetUrl || targetUrl === WEB_GOC_URL) {
-            return base;
-        }
-        if (targetUrl === WEB_PHU_SALE_URL) {
-            return base + "#sale";
-        }
-        return base + "#app=" + encodeToken(targetUrl);
-    }
-
-    function isGoogleScriptMacroUrl(rawUrl) {
-        try {
-            const parsed = new URL(String(rawUrl || ""), window.location.href);
-            return parsed.hostname === "script.google.com" && /\/macros\/s\/[^/]+\/exec/i.test(parsed.pathname);
-        } catch (e) {
-            return false;
-        }
-    }
-
-    function extractSubUrlFromQueryOrHash() {
-        try {
-            const sp = new URLSearchParams(window.location.search || "");
-            const qSub = sp.get("sub") || sp.get("url") || sp.get("page") || sp.get("target") || "";
-            if (qSub && isGoogleScriptMacroUrl(qSub)) {
-                return qSub;
-            }
-        } catch (e) {}
-
-        const h = (window.location.hash || "").trim();
-        if (h === "#sale" || h === "#sansale" || h === "#nhiemvu") {
-            return WEB_PHU_SALE_URL;
-        }
-        const mApp = h.match(/#app=([A-Za-z0-9\-_]+)/);
-        if (mApp) {
-            const decoded = decodeToken(mApp[1]);
-            if (isGoogleScriptMacroUrl(decoded)) return decoded;
-        }
-        const mUrl = h.match(/[#&](?:sub|url|page|target)=([^&]+)/i);
-        if (mUrl) {
-            const raw = decodeURIComponent(mUrl[1]);
-            if (isGoogleScriptMacroUrl(raw)) return raw;
-        }
-        return "";
+        const h = targetUrl ? getHashByUrl(targetUrl) : (window.location.hash || "");
+        return base + h;
     }
 
     function syncHashWithUrl(targetUrl, replaceOnly) {
-        if (!isGoogleScriptMacroUrl(targetUrl)) return;
-        let nextHash = "";
-        if (targetUrl === WEB_GOC_URL) {
-            nextHash = "";
-        } else if (targetUrl === WEB_PHU_SALE_URL) {
-            nextHash = "#sale";
-        } else {
-            nextHash = "#app=" + encodeToken(targetUrl);
-        }
-        if (window.location.hash === nextHash) return;
+        const nextHash = getHashByUrl(targetUrl);
+        if (!nextHash || window.location.hash === nextHash) return;
         const basePath = window.location.origin === VERCEL_SHELL_ORIGIN ? "/" : window.location.pathname;
         const nextHref = basePath + window.location.search + nextHash;
         try {
@@ -359,15 +471,18 @@
     }
 
     function triggerExternalBrowserRedirect() {
-        const currentUrl = getCanonicalShellUrl(extractSubUrlFromQueryOrHash() || WEB_GOC_URL);
+        const currentUrl = getCanonicalShellUrl(getUrlFromHash() || activeAppUrl || "");
         const ua = (navigator.userAgent || "").toLowerCase();
         const isAndroid = ua.includes("android");
         const isIOS = /iphone|ipad|ipod/.test(ua);
 
+        if (hubEl) {
+            hubEl.classList.add("hidden");
+        }
         if (frame) {
+            frame.classList.remove("active");
             frame.removeAttribute("src");
             frame.src = "about:blank";
-            frame.style.display = "none";
         }
         if (zaloScreen) {
             zaloScreen.classList.add("active");
@@ -422,71 +537,55 @@
         }
     }
 
-    function loadIntoFrame(urlToLoad, options) {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser() || !frame) return;
-        const cleanUrl = String(urlToLoad || "").trim();
-        if (!cleanUrl || !isGoogleScriptMacroUrl(cleanUrl)) return;
+    function showServiceHub() {
+        activeAppUrl = "";
+        if (frame) {
+            frame.classList.remove("active");
+            frame.removeAttribute("src");
+        }
+        if (hubEl) {
+            hubEl.classList.remove("hidden");
+        }
+    }
+
+    function openServiceByChoice(choice, options) {
+        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+        const targetUrl = getUrlByChoice(choice);
+        if (!targetUrl || !frame) return;
         const opts = options || {};
-        activeAppUrl = cleanUrl;
+        activeAppUrl = targetUrl;
+        if (hubEl) {
+            hubEl.classList.add("hidden");
+        }
+        frame.classList.add("active");
         if (opts.updateHash !== false) {
-            syncHashWithUrl(cleanUrl, !!opts.replaceState);
+            syncHashWithUrl(targetUrl, !!opts.replaceState);
         }
-        frame.src = cleanUrl;
+        frame.src = targetUrl;
     }
 
-    function extractUrlFromMessageData(data) {
-        if (!data) return "";
-        if (typeof data === "string") {
-            const trimmed = data.trim().toLowerCase();
-            if (trimmed === "sale" || trimmed === "sansale" || trimmed === "nhiemvu_sale" || trimmed === "open_sale") {
-                return WEB_PHU_SALE_URL;
-            }
-            if (isGoogleScriptMacroUrl(data)) return data;
-            try {
-                const parsedObj = JSON.parse(data);
-                return extractUrlFromMessageData(parsedObj);
-            } catch (e) {
-                return "";
-            }
-        }
-        if (typeof data === "object") {
-            const action = String(data.action || data.type || data.page || "").trim().toLowerCase();
-            if (action === "sale" || action === "sansale" || action === "nhiemvu_sale" || action === "open_sale") {
-                return WEB_PHU_SALE_URL;
-            }
-            const keys = ["url", "targetUrl", "href", "link", "saleUrl", "taskUrl", "subUrl", "webUrl", "redirectUrl"];
-            for (let i = 0; i < keys.length; i++) {
-                const val = data[keys[i]];
-                if (typeof val === "string" && isGoogleScriptMacroUrl(val)) {
-                    return val;
-                }
-            }
-        }
-        return "";
+    if (btnChoice1) {
+        btnChoice1.addEventListener("click", function () {
+            openServiceByChoice("1", { updateHash: true });
+        });
     }
 
-    window.open = function (url) {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return null;
-        if (url && isGoogleScriptMacroUrl(url)) {
-            loadIntoFrame(url, { updateHash: true });
-            return frame.contentWindow;
-        }
-        return null;
-    };
-
-    window.addEventListener("message", function (e) {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser() || !e) return;
-        const candidateUrl = extractUrlFromMessageData(e.data);
-        if (candidateUrl && candidateUrl !== activeAppUrl) {
-            loadIntoFrame(candidateUrl, { updateHash: true });
-        }
-    });
+    if (btnChoice2) {
+        btnChoice2.addEventListener("click", function () {
+            openServiceByChoice("2", { updateHash: true });
+        });
+    }
 
     function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const subUrl = extractSubUrlFromQueryOrHash() || WEB_GOC_URL;
-        if (subUrl !== activeAppUrl) {
-            loadIntoFrame(subUrl, { updateHash: false });
+        const hashUrl = getUrlFromHash();
+        if (!hashUrl) {
+            showServiceHub();
+            return;
+        }
+        if (hashUrl !== activeAppUrl) {
+            const choice = hashUrl === LINK_WEB_PHU ? "2" : "1";
+            openServiceByChoice(choice, { updateHash: false });
         }
     }
 
@@ -516,9 +615,13 @@
     }
 
     function purgeDomKeepLockOnly() {
+        if (hubEl) {
+            hubEl.classList.add("hidden");
+            hubEl.remove();
+        }
         const currentFrame = document.getElementById("app-frame") || frame;
         if (currentFrame) {
-            currentFrame.style.display = "none";
+            currentFrame.classList.remove("active");
             currentFrame.removeAttribute("src");
             currentFrame.src = "about:blank";
             currentFrame.remove();
@@ -591,8 +694,13 @@
     } else if (isDesktop && isAlreadyLocked()) {
         showWarning(true);
     } else {
-        const initialUrl = extractSubUrlFromQueryOrHash() || WEB_GOC_URL;
-        loadIntoFrame(initialUrl, { updateHash: initialUrl !== WEB_GOC_URL, replaceState: true });
+        const initialUrl = getUrlFromHash();
+        if (initialUrl) {
+            const initialChoice = initialUrl === LINK_WEB_PHU ? "2" : "1";
+            openServiceByChoice(initialChoice, { updateHash: false });
+        } else {
+            showServiceHub();
+        }
     }
 
     if (isDesktop) {
