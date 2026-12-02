@@ -126,6 +126,18 @@
         .security-title { color:#d93025; font-size:21px; font-weight:800; margin-bottom:12px; }
         .security-message { color:#555; font-size:15px; line-height:1.7; }
         .security-footer { margin-top:22px; padding-top:16px; border-top:1px solid #eee; color:#888; font-size:12px; }
+        /* SPO fake source screen: only a visual decoy, not the real application source. */
+        #security-lock.fake-source-mode { display:block; padding:0; background:#10141c; text-align:left; overflow:auto; }
+        .fake-editor { min-height:100%; color:#d7deea; font:13px/1.65 Consolas,Monaco,monospace; }
+        .fake-editor-bar { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:13px 18px; background:#202938; border-bottom:1px solid #354154; color:#fff; font:700 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+        .fake-editor-dot { width:9px; height:9px; border-radius:50%; background:#e05252; box-shadow:15px 0 #e5b454,30px 0 #55b879; margin-right:28px; flex:none; }
+        .fake-editor-label { margin-left:auto; color:#8fa0b8; font-size:11px; font-weight:600; }
+        .fake-editor-body { padding:22px 18px 40px; white-space:pre-wrap; overflow-wrap:anywhere; }
+        .fake-editor-brand { color:#72b7ff; font-weight:700; }
+        .fake-editor-comment { color:#71849d; }
+        .fake-editor-key { color:#d7a6ff; }
+        .fake-editor-string { color:#a6d98b; }
+        .fake-editor-warning { margin:18px; padding:12px 14px; border:1px solid #71464b; border-radius:8px; background:#321f27; color:#ffb5b5; font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
     </style>
 </head>
 <body>
@@ -427,7 +439,43 @@
             document.body.classList.add("is-hard-locked");
             if (lockScreen) {
                 Array.from(document.body.children).forEach(child => { if (child !== lockScreen) child.remove(); });
-                lockScreen.classList.add("active");
+                lockScreen.innerHTML = `
+                    <div class="fake-editor">
+                        <div class="fake-editor-bar"><span class="fake-editor-dot"></span><span>SƠN PREMIUM ORDER</span><span class="fake-editor-label">SPO SECURITY SOURCE VIEW · READ ONLY</span></div>
+                        <div class="fake-editor-warning">Đã kích hoạt chế độ bảo vệ phiên truy cập. Nội dung hiển thị bên dưới là giao diện mô phỏng của SƠN PREMIUM ORDER.</div>
+                        <div class="fake-editor-body"><span class="fake-editor-comment">/* ==================================================
+   SƠN PREMIUM ORDER · SECURITY SYSTEM
+   MODULE: ACCESS PROTECTION / SESSION GUARD
+   STATUS: RESTRICTED VIEW
+================================================== */</span>
+
+<span class="fake-editor-key">const</span> SPO_SYSTEM = {
+    brand: <span class="fake-editor-string">"SƠN PREMIUM ORDER"</span>,
+    platform: <span class="fake-editor-string">"SPO SERVICE HUB"</span>,
+    security: <span class="fake-editor-string">"ACTIVE"</span>,
+    accessMode: <span class="fake-editor-string">"RESTRICTED"</span>,
+    sourceView: <span class="fake-editor-string">"SIMULATED"</span>
+};
+
+<span class="fake-editor-key">class</span> SPOAccessController {
+    constructor() {
+        this.session = <span class="fake-editor-string">"PROTECTED"</span>;
+        this.developerTools = <span class="fake-editor-string">"DETECTED"</span>;
+    }
+
+    verifyAccess() {
+        return this.session === <span class="fake-editor-string">"PROTECTED"</span>;
+    }
+
+    showSecurityStatus() {
+        return <span class="fake-editor-string">"SPO SECURITY SYSTEM"</span>;
+    }
+}
+
+<span class="fake-editor-key">const</span> SPO_GUARD = <span class="fake-editor-key">new</span> SPOAccessController();
+<span class="fake-editor-comment">// SƠN PREMIUM ORDER · END OF SIMULATED SOURCE</span></div>
+                    </div>`;
+                lockScreen.classList.add("active", "fake-source-mode");
             }
         }
     }
@@ -469,7 +517,16 @@
                 (ctrlOrMeta && e.shiftKey && ["I","J","C"].includes(key)) ||
                 (e.metaKey && e.altKey && ["I","J","C"].includes(key));
             const reloadKeys = key === "F5" || (ctrlOrMeta && key === "R");
-            if (devTools) { blockEvent(e); showWarning(false); return; }
+            if (devTools) {
+                blockEvent(e);
+                if (key === "F12") {
+                    window.__spoF12Attempts = (window.__spoF12Attempts || 0) + 1;
+                    if (window.__spoF12Attempts >= 2) showWarning(false);
+                } else {
+                    showWarning(false);
+                }
+                return;
+            }
             if (violationDetected || isAlreadyLocked() || reloadKeys) {
                 blockEvent(e);
                 if (reloadKeys) showWarning(false);
