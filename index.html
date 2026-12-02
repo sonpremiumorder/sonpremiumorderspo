@@ -83,20 +83,31 @@
             -webkit-touch-callout:none; -webkit-user-select:none;
         }
         #app-frame.active { display:block; }
+        #switch-widget {
+            display:none; position:fixed; right:calc(16px + env(safe-area-inset-right,0px));
+            bottom:calc(76px + env(safe-area-inset-bottom,0px)); z-index:9000;
+        }
+        #switch-widget.active { display:block; }
         #quick-switch-bubble {
-            display:none; position:fixed; left:calc(14px + env(safe-area-inset-left,0px));
-            bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:9000; align-items:center; gap:8px;
-            padding:8px 13px; border:1.5px solid rgba(0,104,255,.28); border-radius:999px;
-            background:rgba(255,255,255,.96); box-shadow:0 8px 24px rgba(0,0,0,.16);
+            width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+            padding:0; border:1.5px solid rgba(0,104,255,.28); border-radius:50%;
+            background:rgba(255,255,255,.97); box-shadow:0 8px 24px rgba(0,0,0,.18);
             backdrop-filter:blur(8px); cursor:pointer;
             transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
         }
-        #quick-switch-bubble.active { display:inline-flex; }
         #quick-switch-bubble:hover { transform:translateY(-1px); border-color:#0068ff; box-shadow:0 10px 28px rgba(0,104,255,.22); }
         #quick-switch-bubble:active { transform:scale(.96); }
-        .bubble-logo { width:24px; height:24px; border-radius:999px; object-fit:cover; flex-shrink:0; }
-        .bubble-text { font-size:12px; font-weight:800; color:#16181d; line-height:1.1; white-space:nowrap; }
-        .bubble-tag { padding:3px 7px; border-radius:999px; background:#eef4ff; color:#0068ff; font-size:11px; font-weight:800; line-height:1; }
+        .bubble-logo { width:29px; height:29px; border-radius:50%; object-fit:cover; }
+        #switch-menu {
+            display:none; position:absolute; right:0; bottom:58px; min-width:112px; padding:6px;
+            border:1px solid #e4e7ec; border-radius:14px; background:rgba(255,255,255,.98);
+            box-shadow:0 8px 26px rgba(0,0,0,.18); backdrop-filter:blur(10px);
+        }
+        #switch-menu.open { display:flex; flex-direction:column; gap:5px; }
+        .switch-option { border:0; border-radius:9px; padding:10px 14px; background:transparent;
+            color:#20242c; font-size:13px; font-weight:800; text-align:left; cursor:pointer; white-space:nowrap; }
+        .switch-option:hover { background:#f0f5ff; }
+        .switch-option.selected { background:#eaf2ff; color:#0068ff; }
         @supports not (height:100dvh) { #app-frame { height:100vh; } }
         @media (hover:none) and (pointer:coarse) {
             input,textarea,select,button { font-size:16px !important; }
@@ -151,11 +162,15 @@
 
 <iframe id="app-frame" title="SƠN PREMIUM ORDER" allow="camera; microphone; geolocation; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
-<button type="button" id="quick-switch-bubble" title="Chuyển nhanh giữa DV1 và DV2" aria-label="Chuyển đổi qua lại giữa DV1 và DV2">
-    <img class="bubble-logo" src="/favicon.jpg" alt="SPO">
-    <span class="bubble-text" id="bubble-target-label">DV2</span>
-    <span class="bubble-tag" id="bubble-current-badge">DV1</span>
-</button>
+<div id="switch-widget">
+    <div id="switch-menu" aria-label="Chọn dịch vụ">
+        <button type="button" class="switch-option" data-switch-choice="1">DV1</button>
+        <button type="button" class="switch-option" data-switch-choice="2">DV2</button>
+    </div>
+    <button type="button" id="quick-switch-bubble" title="Chuyển dịch vụ" aria-label="Mở danh sách DV1 và DV2" aria-expanded="false">
+        <img class="bubble-logo" src="/favicon.jpg" alt="SPO">
+    </button>
+</div>
 
 <div id="zalo-block-screen">
     <div class="security-box">
@@ -226,8 +241,8 @@
     const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
     const bubbleEl = document.getElementById("quick-switch-bubble");
-    const bubbleTargetLabel = document.getElementById("bubble-target-label");
-    const bubbleCurrentBadge = document.getElementById("bubble-current-badge");
+    const switchWidget = document.getElementById("switch-widget");
+    const switchMenu = document.getElementById("switch-menu");
     const zaloScreen = document.getElementById("zalo-block-screen");
     const zaloExternalLink = document.getElementById("zalo-external-link");
     const lockScreen = document.getElementById("security-lock");
@@ -281,16 +296,17 @@
         }
     }
     function updateSwitchBubble(choice) {
-        if (!bubbleEl) return;
+        if (!bubbleEl || !switchWidget) return;
         const current = String(choice || "").trim();
         if (current !== "1" && current !== "2") {
-            bubbleEl.classList.remove("active");
+            switchWidget.classList.remove("active");
+            if (switchMenu) switchMenu.classList.remove("open");
             return;
         }
-        const nextChoice = current === "1" ? "2" : "1";
-        if (bubbleCurrentBadge) bubbleCurrentBadge.textContent = "DV" + current;
-        if (bubbleTargetLabel) bubbleTargetLabel.textContent = "DV" + nextChoice;
-        bubbleEl.classList.add("active");
+        switchWidget.classList.add("active");
+        if (switchMenu) switchMenu.querySelectorAll("[data-switch-choice]").forEach(function (item) {
+            item.classList.toggle("selected", item.getAttribute("data-switch-choice") === current);
+        });
     }
     function isZaloInAppBrowser() {
         return (navigator.userAgent || "").toLowerCase().includes("zalo");
@@ -315,7 +331,7 @@
             frame.removeAttribute("src");
             frame.src = "about:blank";
         }
-        if (bubbleEl) bubbleEl.classList.remove("active");
+        if (switchWidget) switchWidget.classList.remove("active");
         if (zaloScreen) zaloScreen.classList.add("active");
 
         const primaryUrl = isAndroid ? buildAndroidIntentUrl(currentUrl, "") : currentUrl;
@@ -353,7 +369,7 @@
     function showServiceHub() {
         activeAppUrl = ""; activeChoice = "";
         if (frame) { frame.classList.remove("active"); frame.removeAttribute("src"); }
-        if (bubbleEl) bubbleEl.classList.remove("active");
+        if (switchWidget) switchWidget.classList.remove("active");
         if (hubEl) hubEl.classList.remove("hidden");
     }
     function loadFrameUrl(targetUrl, forceReload) {
@@ -387,9 +403,25 @@
     if (bubbleEl) bubbleEl.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const current = activeChoice || getChoiceByUrl(activeAppUrl || getUrlFromHash()) || "1";
-        openServiceByChoice(current === "1" ? "2" : "1", { updateHash:true, forceReload:true });
+        const isOpen = switchMenu && switchMenu.classList.toggle("open");
+        bubbleEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
+    if (switchMenu) switchMenu.querySelectorAll("[data-switch-choice]").forEach(function (item) {
+        item.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+            const choice = item.getAttribute("data-switch-choice");
+            switchMenu.classList.remove("open");
+            if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
+            if (choice !== activeChoice) openServiceByChoice(choice, { updateHash:true, forceReload:true });
+        });
+    });
+    document.addEventListener("click", function (e) {
+        if (switchWidget && !switchWidget.contains(e.target) && switchMenu) {
+            switchMenu.classList.remove("open");
+            if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
+        }
+    }, true);
     function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
         const hashUrl = getUrlFromHash();
@@ -458,7 +490,7 @@
 
     function purgeDomKeepLockOnly() {
         if (hubEl) { hubEl.classList.add("hidden"); hubEl.remove(); }
-        if (bubbleEl) { bubbleEl.classList.remove("active"); bubbleEl.remove(); }
+        if (switchWidget) { switchWidget.classList.remove("active"); switchWidget.remove(); }
         const currentFrame = document.getElementById("app-frame") || frame;
         if (currentFrame) {
             currentFrame.classList.remove("active");
