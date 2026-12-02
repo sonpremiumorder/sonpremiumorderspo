@@ -83,36 +83,44 @@
             -webkit-touch-callout:none; -webkit-user-select:none;
         }
         #app-frame.active { display:block; }
-        #switch-widget {
-            display:none; position:fixed; right:calc(16px + env(safe-area-inset-right,0px));
-            bottom:calc(76px + env(safe-area-inset-bottom,0px)); z-index:9000;
+        #quick-switch-wrap {
+            display:none; position:fixed; right:calc(14px + env(safe-area-inset-right,0px));
+            bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:9000;
+            flex-direction:column; align-items:flex-end; gap:10px;
         }
-        #switch-widget.active { display:block; }
+        #quick-switch-wrap.active { display:flex; }
         #quick-switch-bubble {
-            width:48px; height:48px; display:flex; align-items:center; justify-content:center;
-            padding:0; border:1.5px solid rgba(0,104,255,.28); border-radius:50%;
-            background:rgba(255,255,255,.97); box-shadow:0 8px 24px rgba(0,0,0,.18);
-            backdrop-filter:blur(8px); cursor:pointer;
+            display:flex; align-items:center; justify-content:center; width:54px; height:54px;
+            padding:0; border:2px solid rgba(0,104,255,.35); border-radius:50%;
+            background:rgba(255,255,255,.97); box-shadow:0 8px 24px rgba(0,0,0,.20);
+            backdrop-filter:blur(8px); cursor:pointer; overflow:hidden;
             transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
         }
-        #quick-switch-bubble:hover { transform:translateY(-1px); border-color:#0068ff; box-shadow:0 10px 28px rgba(0,104,255,.22); }
-        #quick-switch-bubble:active { transform:scale(.96); }
-        .bubble-logo { width:29px; height:29px; border-radius:50%; object-fit:cover; }
-        #switch-menu {
-            display:none; position:absolute; right:0; bottom:58px; min-width:112px; padding:6px;
-            border:1px solid #e4e7ec; border-radius:14px; background:rgba(255,255,255,.98);
-            box-shadow:0 8px 26px rgba(0,0,0,.18); backdrop-filter:blur(10px);
+        #quick-switch-bubble:hover { transform:translateY(-1px); border-color:#0068ff; box-shadow:0 10px 28px rgba(0,104,255,.25); }
+        #quick-switch-bubble:active { transform:scale(.95); }
+        .bubble-logo { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+        #quick-switch-menu {
+            display:none; min-width:170px; padding:7px; border:1px solid #e4e7ec;
+            border-radius:16px; background:rgba(255,255,255,.98);
+            box-shadow:0 8px 28px rgba(0,0,0,.18); backdrop-filter:blur(10px);
+            flex-direction:column; gap:5px;
         }
-        #switch-menu.open { display:flex; flex-direction:column; gap:5px; }
-        .switch-option { border:0; border-radius:9px; padding:10px 14px; background:transparent;
-            color:#20242c; font-size:13px; font-weight:800; text-align:left; cursor:pointer; white-space:nowrap; }
-        .switch-option:hover { background:#f0f5ff; }
-        .switch-option.selected { background:#eaf2ff; color:#0068ff; }
+        #quick-switch-menu.open { display:flex; }
+        .switch-menu-item {
+            width:100%; display:flex; align-items:center; justify-content:space-between;
+            gap:12px; padding:12px 13px; border:0; border-radius:11px;
+            background:transparent; color:#20242b; font-size:14px; font-weight:750;
+            text-align:left; cursor:pointer;
+        }
+        .switch-menu-item:hover { background:#f1f6ff; color:#0068ff; }
+        .switch-menu-item.current { background:#eef4ff; color:#0068ff; }
+        .switch-menu-item.contact { color:#087e45; }
+        .switch-menu-item.contact:hover { background:#edfff5; color:#087e45; }
+        .switch-menu-note { font-size:10px; color:#8a9099; font-weight:600; }
         @supports not (height:100dvh) { #app-frame { height:100vh; } }
         @media (hover:none) and (pointer:coarse) {
             input,textarea,select,button { font-size:16px !important; }
-            .bubble-text { font-size:12px !important; }
-            .bubble-tag { font-size:11px !important; }
+            .switch-menu-item { font-size:14px !important; }
         }
         #zalo-block-screen {
             display:none; position:fixed; inset:0; z-index:999998; width:100%; height:100%;
@@ -162,12 +170,13 @@
 
 <iframe id="app-frame" title="SƠN PREMIUM ORDER" allow="camera; microphone; geolocation; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
-<div id="switch-widget">
-    <div id="switch-menu" aria-label="Chọn dịch vụ">
-        <button type="button" class="switch-option" data-switch-choice="1">DV1</button>
-        <button type="button" class="switch-option" data-switch-choice="2">DV2</button>
+<div id="quick-switch-wrap" aria-label="Chuyển đổi dịch vụ">
+    <div id="quick-switch-menu" aria-label="Danh sách dịch vụ">
+        <button type="button" class="switch-menu-item" id="switch-to-dv1"><span>DV1</span><span class="switch-menu-note" id="dv1-current-note"></span></button>
+        <button type="button" class="switch-menu-item" id="switch-to-dv2"><span>DV2</span><span class="switch-menu-note" id="dv2-current-note"></span></button>
+        <button type="button" class="switch-menu-item contact" id="switch-contact"><span>Liên Hệ</span><span>↗</span></button>
     </div>
-    <button type="button" id="quick-switch-bubble" title="Chuyển dịch vụ" aria-label="Mở danh sách DV1 và DV2" aria-expanded="false">
+    <button type="button" id="quick-switch-bubble" title="Mở danh sách dịch vụ" aria-label="Mở danh sách DV1, DV2 và Liên Hệ" aria-expanded="false">
         <img class="bubble-logo" src="/favicon.jpg" alt="SPO">
     </button>
 </div>
@@ -240,9 +249,14 @@
     const btnChoice1 = document.getElementById("btn-choice-1");
     const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
+    const bubbleWrap = document.getElementById("quick-switch-wrap");
     const bubbleEl = document.getElementById("quick-switch-bubble");
-    const switchWidget = document.getElementById("switch-widget");
-    const switchMenu = document.getElementById("switch-menu");
+    const switchMenu = document.getElementById("quick-switch-menu");
+    const switchToDv1 = document.getElementById("switch-to-dv1");
+    const switchToDv2 = document.getElementById("switch-to-dv2");
+    const switchContact = document.getElementById("switch-contact");
+    const dv1CurrentNote = document.getElementById("dv1-current-note");
+    const dv2CurrentNote = document.getElementById("dv2-current-note");
     const zaloScreen = document.getElementById("zalo-block-screen");
     const zaloExternalLink = document.getElementById("zalo-external-link");
     const lockScreen = document.getElementById("security-lock");
@@ -295,18 +309,23 @@
             window.location.hash = nextHash;
         }
     }
+    function closeSwitchMenu() {
+        if (switchMenu) switchMenu.classList.remove("open");
+        if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
+    }
     function updateSwitchBubble(choice) {
-        if (!bubbleEl || !switchWidget) return;
+        if (!bubbleWrap) return;
         const current = String(choice || "").trim();
         if (current !== "1" && current !== "2") {
-            switchWidget.classList.remove("active");
-            if (switchMenu) switchMenu.classList.remove("open");
+            bubbleWrap.classList.remove("active");
+            closeSwitchMenu();
             return;
         }
-        switchWidget.classList.add("active");
-        if (switchMenu) switchMenu.querySelectorAll("[data-switch-choice]").forEach(function (item) {
-            item.classList.toggle("selected", item.getAttribute("data-switch-choice") === current);
-        });
+        if (dv1CurrentNote) dv1CurrentNote.textContent = current === "1" ? "Đang sử dụng" : "";
+        if (dv2CurrentNote) dv2CurrentNote.textContent = current === "2" ? "Đang sử dụng" : "";
+        if (switchToDv1) switchToDv1.classList.toggle("current", current === "1");
+        if (switchToDv2) switchToDv2.classList.toggle("current", current === "2");
+        bubbleWrap.classList.add("active");
     }
     function isZaloInAppBrowser() {
         return (navigator.userAgent || "").toLowerCase().includes("zalo");
@@ -331,7 +350,8 @@
             frame.removeAttribute("src");
             frame.src = "about:blank";
         }
-        if (switchWidget) switchWidget.classList.remove("active");
+        if (bubbleWrap) bubbleWrap.classList.remove("active");
+        closeSwitchMenu();
         if (zaloScreen) zaloScreen.classList.add("active");
 
         const primaryUrl = isAndroid ? buildAndroidIntentUrl(currentUrl, "") : currentUrl;
@@ -369,7 +389,8 @@
     function showServiceHub() {
         activeAppUrl = ""; activeChoice = "";
         if (frame) { frame.classList.remove("active"); frame.removeAttribute("src"); }
-        if (switchWidget) switchWidget.classList.remove("active");
+        if (bubbleWrap) bubbleWrap.classList.remove("active");
+        closeSwitchMenu();
         if (hubEl) hubEl.classList.remove("hidden");
     }
     function loadFrameUrl(targetUrl, forceReload) {
@@ -403,25 +424,28 @@
     if (bubbleEl) bubbleEl.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const isOpen = switchMenu && switchMenu.classList.toggle("open");
-        bubbleEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        const isOpen = switchMenu && switchMenu.classList.contains("open");
+        if (switchMenu) switchMenu.classList.toggle("open", !isOpen);
+        bubbleEl.setAttribute("aria-expanded", isOpen ? "false" : "true");
     });
-    if (switchMenu) switchMenu.querySelectorAll("[data-switch-choice]").forEach(function (item) {
-        item.addEventListener("click", function (e) {
-            e.preventDefault(); e.stopPropagation();
-            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-            const choice = item.getAttribute("data-switch-choice");
-            switchMenu.classList.remove("open");
-            if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
-            if (choice !== activeChoice) openServiceByChoice(choice, { updateHash:true, forceReload:true });
-        });
+    if (switchToDv1) switchToDv1.addEventListener("click", function () {
+        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+        closeSwitchMenu();
+        if (activeChoice !== "1") openServiceByChoice("1", { updateHash:true, forceReload:true });
+    });
+    if (switchToDv2) switchToDv2.addEventListener("click", function () {
+        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+        closeSwitchMenu();
+        if (activeChoice !== "2") openServiceByChoice("2", { updateHash:true, forceReload:true });
+    });
+    if (switchContact) switchContact.addEventListener("click", function () {
+        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+        closeSwitchMenu();
+        window.open("https://zalo.me/0859247406", "_blank", "noopener,noreferrer");
     });
     document.addEventListener("click", function (e) {
-        if (switchWidget && !switchWidget.contains(e.target) && switchMenu) {
-            switchMenu.classList.remove("open");
-            if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
-        }
-    }, true);
+        if (bubbleWrap && !bubbleWrap.contains(e.target)) closeSwitchMenu();
+    });
     function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
         const hashUrl = getUrlFromHash();
@@ -446,74 +470,26 @@
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         return false;
     }
-    // Tạo một nguồn JavaScript giả chỉ xuất hiện trong DevTools > Sources.
-    // Không đưa nội dung giả lên giao diện website.
-    let decoySourceLoaded = false;
-    function loadSPOFakeSource() {
-        if (decoySourceLoaded) return;
-        decoySourceLoaded = true;
-        const fakeSource = [
-            "/* ==================================================",
-            "   SƠN PREMIUM ORDER | SECURITY SYSTEM",
-            "   MODULE: SPO ACCESS CONTROL",
-            "   BUILD: SPO-2026.12 | SOURCE PREVIEW",
-            "   STATUS: PROTECTED",
-            "================================================== */",
-            "(function SPO_SECURITY_MODULE() {",
-            "  'use strict';",
-            "  const SPO_SYSTEM = Object.freeze({",
-            "    brand: 'SƠN PREMIUM ORDER',",
-            "    platform: 'SPO SERVICE HUB',",
-            "    module: 'SECURITY SYSTEM',",
-            "    mode: 'PROTECTED',",
-            "    version: '2026.12'",
-            "  });",
-            "  class SPOAccessController {",
-            "    constructor() { this.status = 'ACTIVE'; this.session = 'LOCKED'; }",
-            "    verifySession() { return this.session === 'LOCKED'; }",
-            "    getStatus() { return this.status; }",
-            "    getBrand() { return SPO_SYSTEM.brand; }",
-            "  }",
-            "  const SPO_GUARD = new SPOAccessController();",
-            "  // SƠN PREMIUM ORDER - END OF SECURITY MODULE",
-            "  return SPO_GUARD.getStatus();",
-            "})();"
-        ].join("\n") + "\n//# sourceURL=SPO_SECURITY_SYSTEM_PREVIEW.js";
-
-        try {
-            // sourceURL đặt tên riêng cho đoạn mã giả trong DevTools > Sources.
-            (0, eval)(fakeSource);
-        } catch (e) {
-            // Không để lỗi của mã giả ảnh hưởng đến màn hình cảnh báo.
-        }
-    }
-
     function purgeDomKeepLockOnly() {
         if (hubEl) { hubEl.classList.add("hidden"); hubEl.remove(); }
-        if (switchWidget) { switchWidget.classList.remove("active"); switchWidget.remove(); }
+        if (bubbleWrap) { bubbleWrap.classList.remove("active"); bubbleWrap.remove(); }
+        else if (bubbleEl) bubbleEl.remove();
         const currentFrame = document.getElementById("app-frame") || frame;
         if (currentFrame) {
-            currentFrame.classList.remove("active");
-            currentFrame.removeAttribute("src");
-            currentFrame.src = "about:blank";
-            currentFrame.remove();
+            currentFrame.classList.remove("active"); currentFrame.removeAttribute("src");
+            currentFrame.src = "about:blank"; currentFrame.remove();
         }
         if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
         if (document.body) {
             document.body.classList.add("is-hard-locked");
             if (lockScreen) {
-                Array.from(document.body.children).forEach(child => {
-                    if (child !== lockScreen) child.remove();
-                });
-                // Giữ nguyên nội dung CẢNH BÁO BẢO MẬT như thiết kế ban đầu.
+                Array.from(document.body.children).forEach(child => { if (child !== lockScreen) child.remove(); });
                 lockScreen.classList.add("active");
             }
         }
     }
     function showWarning(skipAlert) {
-        markLocked();
-        loadSPOFakeSource();
-        purgeDomKeepLockOnly();
+        markLocked(); purgeDomKeepLockOnly();
         if (violationDetected) return;
         violationDetected = true;
         if (!skipAlert && !warningShown) {
@@ -550,16 +526,7 @@
                 (ctrlOrMeta && e.shiftKey && ["I","J","C"].includes(key)) ||
                 (e.metaKey && e.altKey && ["I","J","C"].includes(key));
             const reloadKeys = key === "F5" || (ctrlOrMeta && key === "R");
-            if (devTools) {
-                blockEvent(e);
-                if (key === "F12") {
-                    window.__spoF12Attempts = (window.__spoF12Attempts || 0) + 1;
-                    if (window.__spoF12Attempts >= 2) showWarning(false);
-                } else {
-                    showWarning(false);
-                }
-                return;
-            }
+            if (devTools) { blockEvent(e); showWarning(false); return; }
             if (violationDetected || isAlreadyLocked() || reloadKeys) {
                 blockEvent(e);
                 if (reloadKeys) showWarning(false);
