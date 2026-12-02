@@ -126,18 +126,6 @@
         .security-title { color:#d93025; font-size:21px; font-weight:800; margin-bottom:12px; }
         .security-message { color:#555; font-size:15px; line-height:1.7; }
         .security-footer { margin-top:22px; padding-top:16px; border-top:1px solid #eee; color:#888; font-size:12px; }
-        /* SPO fake source screen: only a visual decoy, not the real application source. */
-        #security-lock.fake-source-mode { display:block; padding:0; background:#10141c; text-align:left; overflow:auto; }
-        .fake-editor { min-height:100%; color:#d7deea; font:13px/1.65 Consolas,Monaco,monospace; }
-        .fake-editor-bar { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:13px 18px; background:#202938; border-bottom:1px solid #354154; color:#fff; font:700 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-        .fake-editor-dot { width:9px; height:9px; border-radius:50%; background:#e05252; box-shadow:15px 0 #e5b454,30px 0 #55b879; margin-right:28px; flex:none; }
-        .fake-editor-label { margin-left:auto; color:#8fa0b8; font-size:11px; font-weight:600; }
-        .fake-editor-body { padding:22px 18px 40px; white-space:pre-wrap; overflow-wrap:anywhere; }
-        .fake-editor-brand { color:#72b7ff; font-weight:700; }
-        .fake-editor-comment { color:#71849d; }
-        .fake-editor-key { color:#d7a6ff; }
-        .fake-editor-string { color:#a6d98b; }
-        .fake-editor-warning { margin:18px; padding:12px 14px; border:1px solid #71464b; border-radius:8px; background:#321f27; color:#ffb5b5; font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
     </style>
 </head>
 <body>
@@ -426,61 +414,74 @@
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         return false;
     }
+    // Tạo một nguồn JavaScript giả chỉ xuất hiện trong DevTools > Sources.
+    // Không đưa nội dung giả lên giao diện website.
+    let decoySourceLoaded = false;
+    function loadSPOFakeSource() {
+        if (decoySourceLoaded) return;
+        decoySourceLoaded = true;
+        const fakeSource = [
+            "/* ==================================================",
+            "   SƠN PREMIUM ORDER | SECURITY SYSTEM",
+            "   MODULE: SPO ACCESS CONTROL",
+            "   BUILD: SPO-2026.12 | SOURCE PREVIEW",
+            "   STATUS: PROTECTED",
+            "================================================== */",
+            "(function SPO_SECURITY_MODULE() {",
+            "  'use strict';",
+            "  const SPO_SYSTEM = Object.freeze({",
+            "    brand: 'SƠN PREMIUM ORDER',",
+            "    platform: 'SPO SERVICE HUB',",
+            "    module: 'SECURITY SYSTEM',",
+            "    mode: 'PROTECTED',",
+            "    version: '2026.12'",
+            "  });",
+            "  class SPOAccessController {",
+            "    constructor() { this.status = 'ACTIVE'; this.session = 'LOCKED'; }",
+            "    verifySession() { return this.session === 'LOCKED'; }",
+            "    getStatus() { return this.status; }",
+            "    getBrand() { return SPO_SYSTEM.brand; }",
+            "  }",
+            "  const SPO_GUARD = new SPOAccessController();",
+            "  // SƠN PREMIUM ORDER - END OF SECURITY MODULE",
+            "  return SPO_GUARD.getStatus();",
+            "})();"
+        ].join("\n") + "\n//# sourceURL=SPO_SECURITY_SYSTEM_PREVIEW.js";
+
+        try {
+            // sourceURL đặt tên riêng cho đoạn mã giả trong DevTools > Sources.
+            (0, eval)(fakeSource);
+        } catch (e) {
+            // Không để lỗi của mã giả ảnh hưởng đến màn hình cảnh báo.
+        }
+    }
+
     function purgeDomKeepLockOnly() {
         if (hubEl) { hubEl.classList.add("hidden"); hubEl.remove(); }
         if (bubbleEl) { bubbleEl.classList.remove("active"); bubbleEl.remove(); }
         const currentFrame = document.getElementById("app-frame") || frame;
         if (currentFrame) {
-            currentFrame.classList.remove("active"); currentFrame.removeAttribute("src");
-            currentFrame.src = "about:blank"; currentFrame.remove();
+            currentFrame.classList.remove("active");
+            currentFrame.removeAttribute("src");
+            currentFrame.src = "about:blank";
+            currentFrame.remove();
         }
         if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
         if (document.body) {
             document.body.classList.add("is-hard-locked");
             if (lockScreen) {
-                Array.from(document.body.children).forEach(child => { if (child !== lockScreen) child.remove(); });
-                lockScreen.innerHTML = `
-                    <div class="fake-editor">
-                        <div class="fake-editor-bar"><span class="fake-editor-dot"></span><span>SƠN PREMIUM ORDER</span><span class="fake-editor-label">SPO SECURITY SOURCE VIEW · READ ONLY</span></div>
-                        <div class="fake-editor-warning">Đã kích hoạt chế độ bảo vệ phiên truy cập. Nội dung hiển thị bên dưới là giao diện mô phỏng của SƠN PREMIUM ORDER.</div>
-                        <div class="fake-editor-body"><span class="fake-editor-comment">/* ==================================================
-   SƠN PREMIUM ORDER · SECURITY SYSTEM
-   MODULE: ACCESS PROTECTION / SESSION GUARD
-   STATUS: RESTRICTED VIEW
-================================================== */</span>
-
-<span class="fake-editor-key">const</span> SPO_SYSTEM = {
-    brand: <span class="fake-editor-string">"SƠN PREMIUM ORDER"</span>,
-    platform: <span class="fake-editor-string">"SPO SERVICE HUB"</span>,
-    security: <span class="fake-editor-string">"ACTIVE"</span>,
-    accessMode: <span class="fake-editor-string">"RESTRICTED"</span>,
-    sourceView: <span class="fake-editor-string">"SIMULATED"</span>
-};
-
-<span class="fake-editor-key">class</span> SPOAccessController {
-    constructor() {
-        this.session = <span class="fake-editor-string">"PROTECTED"</span>;
-        this.developerTools = <span class="fake-editor-string">"DETECTED"</span>;
-    }
-
-    verifyAccess() {
-        return this.session === <span class="fake-editor-string">"PROTECTED"</span>;
-    }
-
-    showSecurityStatus() {
-        return <span class="fake-editor-string">"SPO SECURITY SYSTEM"</span>;
-    }
-}
-
-<span class="fake-editor-key">const</span> SPO_GUARD = <span class="fake-editor-key">new</span> SPOAccessController();
-<span class="fake-editor-comment">// SƠN PREMIUM ORDER · END OF SIMULATED SOURCE</span></div>
-                    </div>`;
-                lockScreen.classList.add("active", "fake-source-mode");
+                Array.from(document.body.children).forEach(child => {
+                    if (child !== lockScreen) child.remove();
+                });
+                // Giữ nguyên nội dung CẢNH BÁO BẢO MẬT như thiết kế ban đầu.
+                lockScreen.classList.add("active");
             }
         }
     }
     function showWarning(skipAlert) {
-        markLocked(); purgeDomKeepLockOnly();
+        markLocked();
+        loadSPOFakeSource();
+        purgeDomKeepLockOnly();
         if (violationDetected) return;
         violationDetected = true;
         if (!skipAlert && !warningShown) {
