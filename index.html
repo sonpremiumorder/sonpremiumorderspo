@@ -1,169 +1,466 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f5f5">
-    <title>SƠN PREMIUM ORDER - Dịch Vụ Tổng, Đặt Hàng &amp; Nhiệm Vụ Đặt Sale</title>
-    <meta name="description" content="SƠN PREMIUM ORDER (Dịch Vụ Tổng) hỗ trợ đặt hàng, săn sale nhanh chóng và tham gia nhiệm vụ đặt sale tiện lợi. Truy cập trực tiếp Sơn Premium Order và Nhiệm Vụ Đặt Sale.">
-    <meta name="robots" content="index, follow">
-    <meta name="google-site-verification" content="GyV6-HeYR_zk4oUzoXemyca3En2kxZgKiGLG6sILjYA" />
-    <link rel="canonical" href="https://sonpremiumorderspo.vercel.app/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f5">
+<title>SƠN PREMIUM ORDER - Dịch Vụ Tổng, Đặt Hàng &amp; Nhiệm Vụ Đặt Sale</title>
+<meta name="description" content="SƠN PREMIUM ORDER (Dịch Vụ Tổng) hỗ trợ đặt hàng, săn sale nhanh chóng và tham gia nhiệm vụ đặt sale tiện lợi. Truy cập trực tiếp Sơn Premium Order và Nhiệm Vụ Đặt Sale.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="GyV6-HeYR_zk4oUzoXemyca3En2kxZgKiGLG6sILjYA">
+<link rel="canonical" href="https://sonpremiumorderspo.vercel.app/">
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sonpremiumorderspo.vercel.app/">
-    <meta property="og:title" content="SƠN PREMIUM ORDER - Dịch Vụ Tổng, Đặt Hàng &amp; Nhiệm Vụ Đặt Sale">
-    <meta property="og:description" content="SƠN PREMIUM ORDER hỗ trợ đặt hàng, săn sale nhanh chóng và tham gia nhiệm vụ đặt sale tiện lợi.">
-    <meta property="og:image" content="https://sonpremiumorderspo.vercel.app/favicon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sonpremiumorderspo.vercel.app/">
+<meta property="og:title" content="SƠN PREMIUM ORDER - Dịch Vụ Tổng, Đặt Hàng &amp; Nhiệm Vụ Đặt Sale">
+<meta property="og:description" content="SƠN PREMIUM ORDER hỗ trợ đặt hàng, săn sale nhanh chóng và tham gia nhiệm vụ đặt sale tiện lợi.">
+<meta property="og:image" content="https://sonpremiumorderspo.vercel.app/favicon.jpg">
 
-    <link rel="icon" type="image/jpeg" sizes="180x180" href="/favicon.jpg">
-    <link rel="shortcut icon" type="image/jpeg" href="/favicon.jpg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg">
+<link rel="icon" type="image/jpeg" sizes="180x180" href="/favicon.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="/favicon.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "SƠN PREMIUM ORDER",
-      "alternateName": "DỊCH VỤ TỔNG SPO",
-      "url": "https://sonpremiumorderspo.vercel.app/"
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SƠN PREMIUM ORDER",
+    "alternateName": "DỊCH VỤ TỔNG SPO",
+    "url": "https://sonpremiumorderspo.vercel.app/"
+}
+</script>
+
+<style>
+*, *::before, *::after {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body {
+    width:100%;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    background:#f5f5f5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+body {
+    position:fixed;
+    inset:0;
+}
+
+#service-hub {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#f5f5f5;
+    overflow-y:auto;
+}
+
+#service-hub.hidden {
+    display:none;
+}
+
+.hub-card {
+    width:100%;
+    max-width:440px;
+    background:#fff;
+    border-radius:22px;
+    padding:28px 22px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.hub-logo {
+    width:68px;
+    height:68px;
+    border-radius:18px;
+    object-fit:cover;
+    margin:0 auto 12px;
+    display:block;
+    box-shadow:0 4px 14px rgba(0,0,0,.10);
+}
+
+.hub-badge {
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:999px;
+    background:#eef4ff;
+    color:#0068ff;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.4px;
+    margin-bottom:12px;
+}
+
+.hub-title {
+    font-size:22px;
+    font-weight:800;
+    color:#16181d;
+    margin-bottom:8px;
+}
+
+.hub-subtitle {
+    font-size:14px;
+    color:#606570;
+    margin-bottom:22px;
+    line-height:1.5;
+}
+
+.service-list {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.service-btn {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:18px;
+    border-radius:16px;
+    border:1.5px solid #e4e7ec;
+    background:#fff;
+    cursor:pointer;
+    text-align:left;
+    transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,background .14s ease;
+}
+
+.service-btn:hover {
+    transform:translateY(-1px);
+    border-color:#0068ff;
+    background:#f9fbff;
+    box-shadow:0 6px 18px rgba(0,104,255,.10);
+}
+
+.service-btn:active {
+    transform:scale(.99);
+}
+
+.service-left {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.service-step {
+    font-size:12px;
+    font-weight:700;
+    color:#0068ff;
+}
+
+.service-name {
+    font-size:17px;
+    font-weight:800;
+    color:#16181d;
+    line-height:1.35;
+}
+
+.service-arrow {
+    flex-shrink:0;
+    width:34px;
+    height:34px;
+    border-radius:999px;
+    background:#f2f4f7;
+    color:#16181d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:700;
+}
+
+.service-btn:hover .service-arrow {
+    background:#0068ff;
+    color:#fff;
+}
+
+.hub-footer {
+    margin-top:22px;
+    padding-top:14px;
+    border-top:1px solid #eee;
+    font-size:12px;
+    color:#888;
+}
+
+#app-frame {
+    display:none;
+    width:100%;
+    height:100%;
+    height:100dvh;
+    border:none;
+    background:transparent;
+    -webkit-touch-callout:none;
+    -webkit-user-select:none;
+}
+
+#app-frame.active {
+    display:block;
+}
+
+#quick-switch-wrap {
+    display:none;
+    position:fixed;
+    right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(54px + env(safe-area-inset-bottom,0px));
+    z-index:9000;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:10px;
+}
+
+#quick-switch-wrap.active {
+    display:flex;
+}
+
+#quick-switch-bubble {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    padding:0;
+    border:2px solid rgba(0,104,255,.35);
+    border-radius:50%;
+    background:rgba(255,255,255,.97);
+    box-shadow:0 8px 24px rgba(0,0,0,.20);
+    backdrop-filter:blur(8px);
+    cursor:pointer;
+    overflow:hidden;
+    transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+
+#quick-switch-bubble:hover {
+    transform:translateY(-1px);
+    border-color:#0068ff;
+    box-shadow:0 10px 28px rgba(0,104,255,.25);
+}
+
+#quick-switch-bubble:active {
+    transform:scale(.95);
+}
+
+.bubble-logo {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+}
+
+#quick-switch-menu {
+    display:none;
+    min-width:170px;
+    padding:7px;
+    border:1px solid #e4e7ec;
+    border-radius:16px;
+    background:rgba(255,255,255,.98);
+    box-shadow:0 8px 28px rgba(0,0,0,.18);
+    backdrop-filter:blur(10px);
+    flex-direction:column;
+    gap:5px;
+}
+
+#quick-switch-menu.open {
+    display:flex;
+}
+
+.switch-menu-item {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 13px;
+    border:0;
+    border-radius:11px;
+    background:transparent;
+    color:#20242b;
+    font-size:14px;
+    font-weight:750;
+    text-align:left;
+    cursor:pointer;
+}
+
+.switch-menu-item:hover {
+    background:#f1f6ff;
+    color:#0068ff;
+}
+
+.switch-menu-item.current {
+    background:#eef4ff;
+    color:#0068ff;
+}
+
+.switch-menu-item.contact {
+    color:#087e45;
+}
+
+.switch-menu-item.contact:hover {
+    background:#edfff5;
+    color:#087e45;
+}
+
+.switch-menu-note {
+    font-size:10px;
+    color:#8a9099;
+    font-weight:600;
+}
+
+@supports not (height:100dvh) {
+    #app-frame {
+        height:100vh;
     }
-    </script>
+}
 
-    <style>
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        html, body {
-            width:100%; height:100%; height:100dvh; overflow:hidden; background:#f5f5f5;
-            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-            -webkit-user-select:none; user-select:none;
-        }
-        body { position:fixed; inset:0; }
-        #service-hub {
-            position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-            padding:20px; background:#f5f5f5; overflow-y:auto;
-        }
-        #service-hub.hidden { display:none; }
-        .hub-card {
-            width:100%; max-width:440px; background:#fff; border-radius:22px; padding:28px 22px;
-            box-shadow:0 10px 35px rgba(0,0,0,.08); text-align:center;
-        }
-        .hub-logo {
-            width:68px; height:68px; border-radius:18px; object-fit:cover; margin:0 auto 12px;
-            display:block; box-shadow:0 4px 14px rgba(0,0,0,.10);
-        }
-        .hub-badge {
-            display:inline-block; padding:6px 14px; border-radius:999px; background:#eef4ff;
-            color:#0068ff; font-size:12px; font-weight:800; letter-spacing:.4px; margin-bottom:12px;
-        }
-        .hub-title { font-size:22px; font-weight:800; color:#16181d; margin-bottom:8px; }
-        .hub-subtitle { font-size:14px; color:#606570; margin-bottom:22px; line-height:1.5; }
-        .service-list { display:flex; flex-direction:column; gap:14px; }
-        .service-btn {
-            width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px;
-            padding:18px; border-radius:16px; border:1.5px solid #e4e7ec; background:#fff;
-            cursor:pointer; text-align:left;
-            transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,background .14s ease;
-        }
-        .service-btn:hover {
-            transform:translateY(-1px); border-color:#0068ff; background:#f9fbff;
-            box-shadow:0 6px 18px rgba(0,104,255,.10);
-        }
-        .service-btn:active { transform:scale(.99); }
-        .service-left { display:flex; flex-direction:column; gap:4px; }
-        .service-step { font-size:12px; font-weight:700; color:#0068ff; }
-        .service-name { font-size:17px; font-weight:800; color:#16181d; line-height:1.35; }
-        .service-arrow {
-            flex-shrink:0; width:34px; height:34px; border-radius:999px; background:#f2f4f7;
-            color:#16181d; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;
-        }
-        .service-btn:hover .service-arrow { background:#0068ff; color:#fff; }
-        .hub-footer { margin-top:22px; padding-top:14px; border-top:1px solid #eee; font-size:12px; color:#888; }
-        #app-frame {
-            display:none; width:100%; height:100%; height:100dvh; border:none; background:transparent;
-            -webkit-touch-callout:none; -webkit-user-select:none;
-        }
-        #app-frame.active { display:block; }
-        #quick-switch-wrap {
-            display:none; position:fixed; right:calc(14px + env(safe-area-inset-right,0px));
-            bottom:calc(54px + env(safe-area-inset-bottom,0px)); z-index:9000;
-            flex-direction:column; align-items:flex-end; gap:10px;
-        }
-        #quick-switch-wrap.active { display:flex; }
-        #quick-switch-bubble {
-            display:flex; align-items:center; justify-content:center; width:42px; height:42px;
-            padding:0; border:2px solid rgba(0,104,255,.35); border-radius:50%;
-            background:rgba(255,255,255,.97); box-shadow:0 8px 24px rgba(0,0,0,.20);
-            backdrop-filter:blur(8px); cursor:pointer; overflow:hidden;
-            transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
-        }
-        #quick-switch-bubble:hover { transform:translateY(-1px); border-color:#0068ff; box-shadow:0 10px 28px rgba(0,104,255,.25); }
-        #quick-switch-bubble:active { transform:scale(.95); }
-        .bubble-logo { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
-        #quick-switch-menu {
-            display:none; min-width:170px; padding:7px; border:1px solid #e4e7ec;
-            border-radius:16px; background:rgba(255,255,255,.98);
-            box-shadow:0 8px 28px rgba(0,0,0,.18); backdrop-filter:blur(10px);
-            flex-direction:column; gap:5px;
-        }
-        #quick-switch-menu.open { display:flex; }
-        .switch-menu-item {
-            width:100%; display:flex; align-items:center; justify-content:space-between;
-            gap:12px; padding:12px 13px; border:0; border-radius:11px;
-            background:transparent; color:#20242b; font-size:14px; font-weight:750;
-            text-align:left; cursor:pointer;
-        }
-        .switch-menu-item:hover { background:#f1f6ff; color:#0068ff; }
-        .switch-menu-item.current { background:#eef4ff; color:#0068ff; }
-        .switch-menu-item.contact { color:#087e45; }
-        .switch-menu-item.contact:hover { background:#edfff5; color:#087e45; }
-        .switch-menu-note { font-size:10px; color:#8a9099; font-weight:600; }
-        @supports not (height:100dvh) { #app-frame { height:100vh; } }
-        @media (hover:none) and (pointer:coarse) {
-            input,textarea,select,button { font-size:16px !important; }
-            .switch-menu-item { font-size:14px !important; }
-        }
-        #zalo-block-screen {
-            display:none; position:fixed; inset:0; z-index:999998; width:100%; height:100%;
-            background:#f5f5f5; align-items:center; justify-content:center; padding:24px; text-align:center;
-        }
-        #zalo-block-screen.active { display:flex; }
-        .zalo-open-btn {
-            display:inline-block; margin-top:18px; padding:12px 22px; border-radius:12px; background:#0068ff;
-            color:#fff; font-size:15px; font-weight:700; text-decoration:none;
-        }
-        #security-lock {
-            display:none; position:fixed; inset:0; z-index:999999; width:100%; height:100%;
-            background:#f5f5f5; align-items:center; justify-content:center; padding:24px; text-align:center;
-        }
-        #security-lock.active { display:flex; }
-        body.is-hard-locked, body.is-hard-locked * {
-            pointer-events:none !important; user-select:none !important; -webkit-user-select:none !important;
-        }
-        body.is-hard-locked #security-lock, body.is-hard-locked #security-lock * { pointer-events:auto !important; }
-        .security-box { width:100%; max-width:420px; padding:30px 24px; border-radius:20px; background:#fff; box-shadow:0 8px 35px rgba(0,0,0,.10); }
-        .security-icon { font-size:54px; margin-bottom:18px; }
-        .security-title { color:#d93025; font-size:21px; font-weight:800; margin-bottom:12px; }
-        .security-message { color:#555; font-size:15px; line-height:1.7; }
-        .security-footer { margin-top:22px; padding-top:16px; border-top:1px solid #eee; color:#888; font-size:12px; }
-    </style>
+@media (hover:none) and (pointer:coarse) {
+    input,textarea,select,button {
+        font-size:16px !important;
+    }
+
+    .switch-menu-item {
+        font-size:14px !important;
+    }
+}
+
+#zalo-block-screen {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:999998;
+    width:100%;
+    height:100%;
+    background:#f5f5f5;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    text-align:center;
+}
+
+#zalo-block-screen.active {
+    display:flex;
+}
+
+.zalo-open-btn {
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 22px;
+    border-radius:12px;
+    background:#0068ff;
+    color:#fff;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+#security-lock {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    width:100%;
+    height:100%;
+    background:#f5f5f5;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    text-align:center;
+}
+
+#security-lock.active {
+    display:flex;
+}
+
+body.is-hard-locked,
+body.is-hard-locked * {
+    pointer-events:none !important;
+    user-select:none !important;
+    -webkit-user-select:none !important;
+}
+
+body.is-hard-locked #security-lock,
+body.is-hard-locked #security-lock * {
+    pointer-events:auto !important;
+}
+
+.security-box {
+    width:100%;
+    max-width:420px;
+    padding:30px 24px;
+    border-radius:20px;
+    background:#fff;
+    box-shadow:0 8px 35px rgba(0,0,0,.10);
+}
+
+.security-icon {
+    font-size:54px;
+    margin-bottom:18px;
+}
+
+.security-title {
+    color:#d93025;
+    font-size:21px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.security-message {
+    color:#555;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.security-footer {
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid #eee;
+    color:#888;
+    font-size:12px;
+}
+</style>
 </head>
+
 <body>
+
 <div id="service-hub">
     <div class="hub-card">
         <img class="hub-logo" src="/favicon.jpg" alt="Logo SƠN PREMIUM ORDER">
+
         <div class="hub-badge">DỊCH VỤ TỔNG</div>
+
         <h1 class="hub-title">DỊCH VỤ TỔNG</h1>
+
         <div class="hub-subtitle">Vui lòng chọn mục bạn muốn truy cập</div>
+
         <div class="service-list">
             <button type="button" class="service-btn" id="btn-choice-1" data-choice="1">
-                <div class="service-left"><span class="service-step">Lựa chọn 1</span><span class="service-name">Sơn Premium Order</span></div>
+                <div class="service-left">
+                    <span class="service-step">Lựa chọn 1</span>
+                    <span class="service-name">Sơn Premium Order</span>
+                </div>
                 <span class="service-arrow">›</span>
             </button>
+
             <button type="button" class="service-btn" id="btn-choice-2" data-choice="2">
-                <div class="service-left"><span class="service-step">Lựa chọn 2</span><span class="service-name">Nhiệm Vụ Đặt Sale kiếm 🌾</span></div>
+                <div class="service-left">
+                    <span class="service-step">Lựa chọn 2</span>
+                    <span class="service-name">Nhiệm Vụ Đặt Sale kiếm 🌾</span>
+                </div>
                 <span class="service-arrow">›</span>
             </button>
         </div>
+
         <div class="hub-footer">SƠN PREMIUM ORDER · DỊCH VỤ TỔNG</div>
     </div>
 </div>
@@ -172,10 +469,22 @@
 
 <div id="quick-switch-wrap" aria-label="Chuyển đổi dịch vụ">
     <div id="quick-switch-menu" aria-label="Danh sách dịch vụ">
-        <button type="button" class="switch-menu-item" id="switch-to-dv1"><span>DV1</span><span class="switch-menu-note" id="dv1-current-note"></span></button>
-        <button type="button" class="switch-menu-item" id="switch-to-dv2"><span>DV2</span><span class="switch-menu-note" id="dv2-current-note"></span></button>
-        <button type="button" class="switch-menu-item contact" id="switch-contact"><span>Liên Hệ</span><span>↗</span></button>
+        <button type="button" class="switch-menu-item" id="switch-to-dv1">
+            <span>DV1</span>
+            <span class="switch-menu-note" id="dv1-current-note"></span>
+        </button>
+
+        <button type="button" class="switch-menu-item" id="switch-to-dv2">
+            <span>DV2</span>
+            <span class="switch-menu-note" id="dv2-current-note"></span>
+        </button>
+
+        <button type="button" class="switch-menu-item contact" id="switch-contact">
+            <span>Liên Hệ</span>
+            <span>↗</span>
+        </button>
     </div>
+
     <button type="button" id="quick-switch-bubble" title="Mở danh sách dịch vụ" aria-label="Mở danh sách DV1, DV2 và Liên Hệ" aria-expanded="false">
         <img class="bubble-logo" src="/favicon.jpg" alt="SPO">
     </button>
@@ -186,7 +495,8 @@
         <div class="security-icon">🌐</div>
         <div class="security-title" style="color:#0068ff;">ĐANG CHUYỂN SANG TRÌNH DUYỆT</div>
         <div class="security-message">
-            Ứng dụng không chạy trong trình duyệt Zalo.<br><br>
+            Ứng dụng không chạy trong trình duyệt Zalo.
+            <br><br>
             Hệ thống đang mở trực tiếp bằng trình duyệt mặc định của điện thoại.
         </div>
         <a id="zalo-external-link" class="zalo-open-btn" href="#">Mở bằng trình duyệt</a>
@@ -199,8 +509,10 @@
         <div class="security-icon">🛡️</div>
         <div class="security-title">CẢNH BÁO BẢO MẬT</div>
         <div class="security-message">
-            Hệ thống phát hiện hành vi truy cập công cụ nhà phát triển.<br><br>
-            Bạn không được phép thực hiện thao tác này.<br><br>
+            Hệ thống phát hiện hành vi truy cập công cụ nhà phát triển.
+            <br><br>
+            Bạn không được phép thực hiện thao tác này.
+            <br><br>
             SƠN PREMIUM ORDER đã tạm khóa phiên truy cập.
         </div>
         <div class="security-footer">SƠN PREMIUM ORDER · SECURITY SYSTEM</div>
@@ -209,33 +521,38 @@
 
 <script>
 (function () {
+
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
     const VERCEL_SHELL_ORIGIN = "https://sonpremiumorderspo.vercel.app";
 
-    // Mã hóa mới cho hai URL Apps Script.
     const _c1 = {
         key: 7,
         data: [97,76,70,40,116,40,116,104,117,100,102,106,40,106,104,100,41,98,107,96,104,104,96,41,115,119,110,117,100,116,40,40,61,116,119,115,115,111]
     };
+
     const _c2 = {
         key: 11,
-        data: [71,105,99,60,98,108,74,62,123,63,106,62,121,100,110,81,104,79,89,123,50,77,59,90,88,91,101,102,93,91,105,90,115,82,113,105,104,114]
+        data: [59,111,100,120,104,62,105,94,77,82,68,99,106,68,82,71,81,70,60,104,106,127,66,84,81,105,79,123,98,94,124,64,113,108,115,105,104,114]
     };
+
     const _c3 = {
         key: 13,
-        data: [110,104,117,104,34,92,62,96,87,124,56,58,91,82,58,121,108,124,71,106,99,62,56,70,59,60,32,70,101,88,111,76,95,103,127,116,53,61]
+        data: [110,104,117,104,34,122,58,85,97,99,79,126,73,100,95,53,82,104,119,127,61,78,57,116,122,62,60,124,90,76,66,100,64,117,60,52,90,32]
     };
+
     const _p1 = {
         key: 17,
-        data: [119, 90, 80, 62, 98, 62, 98, 126, 99, 114, 112, 124, 62, 124, 126, 114, 63, 116, 125, 118, 126, 126, 118, 63, 101, 97, 120, 99, 114, 98, 62, 62, 43, 98, 97, 101, 101, 121]
+        data: [119,90,80,62,98,62,98,126,99,114,112,124,62,124,126,114,63,116,125,118,126,126,118,63,101,97,120,99,114,98,62,62,43,98,97,101,101,121]
     };
+
     const _p2 = {
         key: 19,
-        data: [97, 106, 89, 86, 100, 94, 80, 86, 84, 85, 76, 92, 88, 32, 65, 62, 38, 117, 73, 36, 107, 123, 114, 120, 98, 95, 70, 85, 33, 100, 105, 39, 121, 113, 105, 113, 112, 106]
+        data: [97,106,89,86,100,94,80,86,84,85,76,92,88,32,65,62,38,117,73,36,107,123,114,120,98,95,70,85,33,100,105,39,121,113,105,113,112,106]
     };
+
     const _p3 = {
         key: 23,
-        data: [116, 114, 111, 114, 56, 112, 58, 115, 37, 69, 46, 126, 35, 71, 121, 126, 77, 71, 86, 88, 90, 69, 116, 37, 39, 47, 127, 90, 88, 37, 79, 125, 70, 120, 114, 68, 65, 68]
+        data: [116,114,111,114,56,112,58,115,37,69,46,126,35,71,121,126,77,71,86,88,90,69,116,37,39,47,127,90,88,37,79,125,70,120,114,68,65,68]
     };
 
     function _gm(part) {
@@ -262,6 +579,7 @@
     const lockScreen = document.getElementById("security-lock");
 
     const isDesktop = !window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
     let violationDetected = false;
     let warningShown = false;
     let monitorTimer = null;
@@ -270,38 +588,57 @@
 
     function getUrlByChoice(choice) {
         const val = String(choice || "").trim();
+
         if (val === "1") return LINK_WEB_CHINH;
         if (val === "2") return LINK_WEB_PHU;
+
         return "";
     }
+
     function getChoiceByUrl(targetUrl) {
         if (targetUrl === LINK_WEB_PHU) return "2";
         if (targetUrl === LINK_WEB_CHINH) return "1";
+
         return "";
     }
+
     function getHashByUrl(targetUrl) {
         if (targetUrl === LINK_WEB_CHINH) return "#1";
         if (targetUrl === LINK_WEB_PHU) return "#2";
+
         return "";
     }
+
     function getUrlFromHash() {
         const h = (window.location.hash || "").trim();
+
         if (h === "#1") return LINK_WEB_CHINH;
         if (h === "#2") return LINK_WEB_PHU;
+
         return "";
     }
+
     function getCanonicalShellUrl(targetUrl) {
         const base = window.location.origin === VERCEL_SHELL_ORIGIN
             ? (VERCEL_SHELL_ORIGIN + "/")
             : (window.location.origin + window.location.pathname);
+
         const h = targetUrl ? getHashByUrl(targetUrl) : (window.location.hash || "");
+
         return base + h;
     }
+
     function syncHashWithUrl(targetUrl, replaceOnly) {
         const nextHash = getHashByUrl(targetUrl);
+
         if (!nextHash || window.location.hash === nextHash) return;
-        const basePath = window.location.origin === VERCEL_SHELL_ORIGIN ? "/" : window.location.pathname;
+
+        const basePath = window.location.origin === VERCEL_SHELL_ORIGIN
+            ? "/"
+            : window.location.pathname;
+
         const nextHref = basePath + window.location.search + nextHash;
+
         try {
             if (replaceOnly) history.replaceState(null, "", nextHref);
             else history.pushState(null, "", nextHref);
@@ -309,35 +646,46 @@
             window.location.hash = nextHash;
         }
     }
+
     function closeSwitchMenu() {
         if (switchMenu) switchMenu.classList.remove("open");
         if (bubbleEl) bubbleEl.setAttribute("aria-expanded", "false");
     }
+
     function updateSwitchBubble(choice) {
         if (!bubbleWrap) return;
+
         const current = String(choice || "").trim();
+
         if (current !== "1" && current !== "2") {
             bubbleWrap.classList.remove("active");
             closeSwitchMenu();
             return;
         }
+
         if (dv1CurrentNote) dv1CurrentNote.textContent = current === "1" ? "Đang sử dụng" : "";
         if (dv2CurrentNote) dv2CurrentNote.textContent = current === "2" ? "Đang sử dụng" : "";
+
         if (switchToDv1) switchToDv1.classList.toggle("current", current === "1");
         if (switchToDv2) switchToDv2.classList.toggle("current", current === "2");
+
         bubbleWrap.classList.add("active");
     }
+
     function isZaloInAppBrowser() {
         return (navigator.userAgent || "").toLowerCase().includes("zalo");
     }
+
     function buildAndroidIntentUrl(rawUrl, packageName) {
         const parsed = new URL(rawUrl);
         const scheme = (parsed.protocol || "https:").replace(":", "");
         const stripped = rawUrl.replace(/^https?:\/\//i, "");
         const pkgPart = packageName ? "package=" + packageName + ";" : "";
         const fallbackPart = "S.browser_fallback_url=" + encodeURIComponent(rawUrl) + ";";
+
         return "intent://" + stripped + "#Intent;scheme=" + scheme + ";" + pkgPart + fallbackPart + "end";
     }
+
     function triggerExternalBrowserRedirect() {
         const currentUrl = getCanonicalShellUrl(getUrlFromHash() || activeAppUrl || "");
         const ua = (navigator.userAgent || "").toLowerCase();
@@ -345,206 +693,415 @@
         const isIOS = /iphone|ipad|ipod/.test(ua);
 
         if (hubEl) hubEl.classList.add("hidden");
+
         if (frame) {
             frame.classList.remove("active");
             frame.removeAttribute("src");
             frame.src = "about:blank";
         }
+
         if (bubbleWrap) bubbleWrap.classList.remove("active");
+
         closeSwitchMenu();
+
         if (zaloScreen) zaloScreen.classList.add("active");
 
         const primaryUrl = isAndroid ? buildAndroidIntentUrl(currentUrl, "") : currentUrl;
+
         if (zaloExternalLink) {
             zaloExternalLink.href = primaryUrl;
+
             if (!isAndroid) {
                 zaloExternalLink.setAttribute("target", "_blank");
                 zaloExternalLink.setAttribute("rel", "noopener noreferrer");
             }
         }
+
         if (isAndroid) {
-            try { window.location.replace(buildAndroidIntentUrl(currentUrl, "")); }
-            catch (e) { window.location.href = buildAndroidIntentUrl(currentUrl, ""); }
+            try {
+                window.location.replace(buildAndroidIntentUrl(currentUrl, ""));
+            } catch (e) {
+                window.location.href = buildAndroidIntentUrl(currentUrl, "");
+            }
+
             setTimeout(function () {
                 if (document.visibilityState === "visible") {
-                    try { window.location.href = buildAndroidIntentUrl(currentUrl, "com.android.chrome"); } catch (e2) {}
+                    try {
+                        window.location.href = buildAndroidIntentUrl(currentUrl, "com.android.chrome");
+                    } catch (e2) {}
                 }
             }, 450);
+
         } else if (isIOS) {
+
             const safariSchemeUrl = currentUrl.replace(/^https:\/\//i, "x-safari-https://").replace(/^http:\/\//i, "x-safari-http://");
+
             try {
                 const a = document.createElement("a");
-                a.href = safariSchemeUrl; a.rel = "noopener noreferrer";
-                document.body.appendChild(a); a.click(); a.remove();
+                a.href = safariSchemeUrl;
+                a.rel = "noopener noreferrer";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
             } catch (e) {}
+
             setTimeout(function () {
                 if (document.visibilityState === "visible") {
-                    try { window.open(currentUrl, "_blank", "noopener,noreferrer"); } catch (e2) {}
+                    try {
+                        window.open(currentUrl, "_blank", "noopener,noreferrer");
+                    } catch (e2) {}
                 }
             }, 450);
+
         } else {
-            try { window.open(currentUrl, "_blank", "noopener,noreferrer"); } catch (e) {}
+            try {
+                window.open(currentUrl, "_blank", "noopener,noreferrer");
+            } catch (e) {}
         }
     }
+
     function showServiceHub() {
-        activeAppUrl = ""; activeChoice = "";
-        if (frame) { frame.classList.remove("active"); frame.removeAttribute("src"); }
+        activeAppUrl = "";
+        activeChoice = "";
+
+        if (frame) {
+            frame.classList.remove("active");
+            frame.removeAttribute("src");
+        }
+
         if (bubbleWrap) bubbleWrap.classList.remove("active");
+
         closeSwitchMenu();
+
         if (hubEl) hubEl.classList.remove("hidden");
     }
+
     function loadFrameUrl(targetUrl, forceReload) {
         if (!frame || !targetUrl) return;
+
         if (forceReload) {
             frame.src = "about:blank";
+
             requestAnimationFrame(function () {
-                if (!violationDetected && !isAlreadyLocked() && frame) frame.src = targetUrl;
+                if (!violationDetected && !isAlreadyLocked() && frame) {
+                    frame.src = targetUrl;
+                }
             });
-        } else frame.src = targetUrl;
+
+        } else {
+            frame.src = targetUrl;
+        }
     }
+
     function openServiceByChoice(choice, options) {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
         const val = String(choice || "").trim();
         const targetUrl = getUrlByChoice(val);
+
         if (!targetUrl || !frame) return;
+
         const opts = options || {};
-        activeAppUrl = targetUrl; activeChoice = val;
+
+        activeAppUrl = targetUrl;
+        activeChoice = val;
+
         if (hubEl) hubEl.classList.add("hidden");
+
         frame.classList.add("active");
+
         updateSwitchBubble(val);
-        if (opts.updateHash !== false) syncHashWithUrl(targetUrl, !!opts.replaceState);
+
+        if (opts.updateHash !== false) {
+            syncHashWithUrl(targetUrl, !!opts.replaceState);
+        }
+
         loadFrameUrl(targetUrl, !!opts.forceReload);
     }
-    if (btnChoice1) btnChoice1.addEventListener("click", function () {
-        openServiceByChoice("1", { updateHash:true, forceReload:true });
-    });
-    if (btnChoice2) btnChoice2.addEventListener("click", function () {
-        openServiceByChoice("2", { updateHash:true, forceReload:true });
-    });
-    if (bubbleEl) bubbleEl.addEventListener("click", function (e) {
-        e.preventDefault(); e.stopPropagation();
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        const isOpen = switchMenu && switchMenu.classList.contains("open");
-        if (switchMenu) switchMenu.classList.toggle("open", !isOpen);
-        bubbleEl.setAttribute("aria-expanded", isOpen ? "false" : "true");
-    });
-    if (switchToDv1) switchToDv1.addEventListener("click", function () {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        closeSwitchMenu();
-        if (activeChoice !== "1") openServiceByChoice("1", { updateHash:true, forceReload:true });
-    });
-    if (switchToDv2) switchToDv2.addEventListener("click", function () {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        closeSwitchMenu();
-        if (activeChoice !== "2") openServiceByChoice("2", { updateHash:true, forceReload:true });
-    });
-    if (switchContact) switchContact.addEventListener("click", function () {
-        if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-        closeSwitchMenu();
-        window.open("https://zalo.me/0859247406", "_blank", "noopener,noreferrer");
-    });
+
+    if (btnChoice1) {
+        btnChoice1.addEventListener("click", function () {
+            openServiceByChoice("1", {
+                updateHash:true,
+                forceReload:true
+            });
+        });
+    }
+
+    if (btnChoice2) {
+        btnChoice2.addEventListener("click", function () {
+            openServiceByChoice("2", {
+                updateHash:true,
+                forceReload:true
+            });
+        });
+    }
+
+    if (bubbleEl) {
+        bubbleEl.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
+            const isOpen = switchMenu && switchMenu.classList.contains("open");
+
+            if (switchMenu) switchMenu.classList.toggle("open", !isOpen);
+
+            bubbleEl.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        });
+    }
+
+    if (switchToDv1) {
+        switchToDv1.addEventListener("click", function () {
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
+            closeSwitchMenu();
+
+            if (activeChoice !== "1") {
+                openServiceByChoice("1", {
+                    updateHash:true,
+                    forceReload:true
+                });
+            }
+        });
+    }
+
+    if (switchToDv2) {
+        switchToDv2.addEventListener("click", function () {
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
+            closeSwitchMenu();
+
+            if (activeChoice !== "2") {
+                openServiceByChoice("2", {
+                    updateHash:true,
+                    forceReload:true
+                });
+            }
+        });
+    }
+
+    if (switchContact) {
+        switchContact.addEventListener("click", function () {
+            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
+            closeSwitchMenu();
+
+            window.open("https://zalo.me/0859247406", "_blank", "noopener,noreferrer");
+        });
+    }
+
     document.addEventListener("click", function (e) {
         if (bubbleWrap && !bubbleWrap.contains(e.target)) closeSwitchMenu();
     });
+
     function handleRouteChange() {
         if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
+
         const hashUrl = getUrlFromHash();
-        if (!hashUrl) { showServiceHub(); return; }
+
+        if (!hashUrl) {
+            showServiceHub();
+            return;
+        }
+
         if (hashUrl !== activeAppUrl) {
             const choice = getChoiceByUrl(hashUrl) || "1";
-            openServiceByChoice(choice, { updateHash:false, forceReload:true });
+
+            openServiceByChoice(choice, {
+                updateHash:false,
+                forceReload:true
+            });
         }
     }
+
     window.addEventListener("hashchange", handleRouteChange);
     window.addEventListener("popstate", handleRouteChange);
 
     function isAlreadyLocked() {
-        try { return sessionStorage.getItem(LOCK_STORAGE_KEY) === "1"; }
-        catch (e) { return false; }
+        try {
+            return sessionStorage.getItem(LOCK_STORAGE_KEY) === "1";
+        } catch (e) {
+            return false;
+        }
     }
+
     function markLocked() {
-        try { sessionStorage.setItem(LOCK_STORAGE_KEY, "1"); } catch (e) {}
+        try {
+            sessionStorage.setItem(LOCK_STORAGE_KEY, "1");
+        } catch (e) {}
     }
+
     function blockEvent(e) {
         if (!e) return false;
-        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
         return false;
     }
+
     function purgeDomKeepLockOnly() {
-        if (hubEl) { hubEl.classList.add("hidden"); hubEl.remove(); }
-        if (bubbleWrap) { bubbleWrap.classList.remove("active"); bubbleWrap.remove(); }
-        else if (bubbleEl) bubbleEl.remove();
-        const currentFrame = document.getElementById("app-frame") || frame;
-        if (currentFrame) {
-            currentFrame.classList.remove("active"); currentFrame.removeAttribute("src");
-            currentFrame.src = "about:blank"; currentFrame.remove();
+        if (hubEl) {
+            hubEl.classList.add("hidden");
+            hubEl.remove();
         }
-        if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
+
+        if (bubbleWrap) {
+            bubbleWrap.classList.remove("active");
+            bubbleWrap.remove();
+        } else if (bubbleEl) {
+            bubbleEl.remove();
+        }
+
+        const currentFrame = document.getElementById("app-frame") || frame;
+
+        if (currentFrame) {
+            currentFrame.classList.remove("active");
+            currentFrame.removeAttribute("src");
+            currentFrame.src = "about:blank";
+            currentFrame.remove();
+        }
+
+        if (monitorTimer) {
+            clearInterval(monitorTimer);
+            monitorTimer = null;
+        }
+
         if (document.body) {
             document.body.classList.add("is-hard-locked");
+
             if (lockScreen) {
-                Array.from(document.body.children).forEach(child => { if (child !== lockScreen) child.remove(); });
+                Array.from(document.body.children).forEach(child => {
+                    if (child !== lockScreen) child.remove();
+                });
+
                 lockScreen.classList.add("active");
             }
         }
     }
+
     function showWarning(skipAlert) {
-        markLocked(); purgeDomKeepLockOnly();
+        markLocked();
+        purgeDomKeepLockOnly();
+
         if (violationDetected) return;
+
         violationDetected = true;
+
         if (!skipAlert && !warningShown) {
             warningShown = true;
+
             alert("SƠN PREMIUM ORDER\n\nCẢNH BÁO BẢO MẬT!\n\nHệ thống phát hiện hành vi truy cập công cụ nhà phát triển. Phiên truy cập đã bị khóa.");
         }
     }
+
     function bindHardLockListeners() {
-        const hardBlockedEvents = ["keydown","keyup","keypress","mousedown","mouseup","click","dblclick","contextmenu","dragstart","selectstart","wheel"];
-        hardBlockedEvents.forEach(evName => window.addEventListener(evName, function (e) {
-            if (violationDetected || isAlreadyLocked()) return blockEvent(e);
-        }, true));
+        const hardBlockedEvents = [
+            "keydown",
+            "keyup",
+            "keypress",
+            "mousedown",
+            "mouseup",
+            "click",
+            "dblclick",
+            "contextmenu",
+            "dragstart",
+            "selectstart",
+            "wheel"
+        ];
+
+        hardBlockedEvents.forEach(evName => {
+            window.addEventListener(evName, function (e) {
+                if (violationDetected || isAlreadyLocked()) return blockEvent(e);
+            }, true);
+        });
     }
+
     bindHardLockListeners();
 
     if (isZaloInAppBrowser()) {
         triggerExternalBrowserRedirect();
+
     } else if (isDesktop && isAlreadyLocked()) {
         showWarning(true);
+
     } else {
         const initialUrl = getUrlFromHash();
+
         if (initialUrl) {
             const initialChoice = getChoiceByUrl(initialUrl) || "1";
-            openServiceByChoice(initialChoice, { updateHash:false });
-        } else showServiceHub();
+
+            openServiceByChoice(initialChoice, {
+                updateHash:false
+            });
+
+        } else {
+            showServiceHub();
+        }
     }
 
     if (isDesktop) {
-        document.addEventListener("contextmenu", function (e) { blockEvent(e); }, true);
+        document.addEventListener("contextmenu", function (e) {
+            blockEvent(e);
+        }, true);
+
         window.addEventListener("keydown", function (e) {
             const key = (e.key || "").toUpperCase();
             const ctrlOrMeta = e.ctrlKey || e.metaKey;
-            const devTools = key === "F12" ||
+
+            const devTools =
+                key === "F12" ||
                 (ctrlOrMeta && e.shiftKey && ["I","J","C"].includes(key)) ||
                 (e.metaKey && e.altKey && ["I","J","C"].includes(key));
-            const reloadKeys = key === "F5" || (ctrlOrMeta && key === "R");
-            if (devTools) { blockEvent(e); showWarning(false); return; }
+
+            const reloadKeys =
+                key === "F5" ||
+                (ctrlOrMeta && key === "R");
+
+            if (devTools) {
+                blockEvent(e);
+                showWarning(false);
+                return;
+            }
+
             if (violationDetected || isAlreadyLocked() || reloadKeys) {
                 blockEvent(e);
+
                 if (reloadKeys) showWarning(false);
+
                 return;
             }
         }, true);
+
         window.addEventListener("beforeunload", function (e) {
-            if (violationDetected || isAlreadyLocked()) { e.preventDefault(); e.returnValue = ""; }
+            if (violationDetected || isAlreadyLocked()) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
         });
+
         const threshold = 160;
+
         monitorTimer = setInterval(function () {
-            if (violationDetected || isAlreadyLocked()) { purgeDomKeepLockOnly(); return; }
+            if (violationDetected || isAlreadyLocked()) {
+                purgeDomKeepLockOnly();
+                return;
+            }
+
             const widthDiff = window.outerWidth - window.innerWidth;
             const heightDiff = window.outerHeight - window.innerHeight;
-            if (widthDiff > threshold || heightDiff > threshold) showWarning(false);
+
+            if (widthDiff > threshold || heightDiff > threshold) {
+                showWarning(false);
+            }
         }, 1000);
     }
+
 })();
 </script>
+
 </body>
 </html>
