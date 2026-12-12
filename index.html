@@ -440,13 +440,6 @@ body.is-hard-locked #security-lock * {
                 <span class="service-arrow">›</span>
             </button>
 
-            <button type="button" class="service-btn" id="btn-choice-2" data-choice="2">
-                <div class="service-left">
-                    <span class="service-step">Lựa chọn 2</span>
-                    <span class="service-name">Nhiệm Vụ Đặt Sale kiếm 🌾</span>
-                </div>
-                <span class="service-arrow">›</span>
-            </button>
         </div>
 
         <div class="hub-footer">SƠN PREMIUM ORDER · DỊCH VỤ TỔNG</div>
@@ -462,10 +455,6 @@ body.is-hard-locked #security-lock * {
             <span class="switch-menu-note" id="dv1-current-note"></span>
         </button>
 
-        <button type="button" class="switch-menu-item" id="switch-to-dv2">
-            <span>DV2</span>
-            <span class="switch-menu-note" id="dv2-current-note"></span>
-        </button>
 
         <button type="button" class="switch-menu-item contact" id="switch-contact">
             <span>Liên Hệ</span>
@@ -473,7 +462,7 @@ body.is-hard-locked #security-lock * {
         </button>
     </div>
 
-    <button type="button" id="quick-switch-bubble" title="Mở danh sách dịch vụ" aria-label="Mở danh sách DV1, DV2 và Liên Hệ" aria-expanded="false">
+    <button type="button" id="quick-switch-bubble" title="Mở danh sách dịch vụ" aria-label="Mở danh sách DV1 và Liên Hệ" aria-expanded="false">
         <img class="bubble-logo" src="/favicon.jpg" alt="SPO">
     </button>
 </div>
@@ -602,38 +591,22 @@ body.is-hard-locked #security-lock * {
         data: [110,104,117,104,34,97,56,62,103,76,64,82,106,82,110,98,69,62,65,32,66,96,125,101,108,56,110,74,99,60,70,88,84,100,75,98,59]
     };
 
-    const _d1 = {
-        key: 5,
-        data: [104,102,105,102,100,113,117,59,109,97,109,103,58,55,103,109,105,103,118,58,113,110,118,108,113,119,109,118,55,55,123,113,109,110,110,106]
-    };
-    const _d2 = {
-        key: 9,
-        data: [59,56,115,58,106,57,61,105,120,122,126,120,125,63,60,115,59,120,57,105,125,58,61,103,60,117,105,126,117,127,105,59,116,104,105,116]
-    };
-    const _d3 = {
-        key: 12,
-        data: [105,113,101,105,58,123,58,62,125,84,78,79,88,82,91,89,68,62,67,60,70,96,123,111,116,58,125,79,111,56,74,73,83,104,76,122,63]
-    };
 
     function _gm(part) {
         return part.data.map(code => String.fromCharCode(code ^ part.key)).reverse().join("");
     }
 
     const LINK_WEB_CHINH = _gm(_c1) + _gm(_c2) + _gm(_c3);
-    const LINK_WEB_PHU = _gm(_d1) + _gm(_d2) + _gm(_d3);
 
     const hubEl = document.getElementById("service-hub");
     const btnChoice1 = document.getElementById("btn-choice-1");
-    const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
     const bubbleWrap = document.getElementById("quick-switch-wrap");
     const bubbleEl = document.getElementById("quick-switch-bubble");
     const switchMenu = document.getElementById("quick-switch-menu");
     const switchToDv1 = document.getElementById("switch-to-dv1");
-    const switchToDv2 = document.getElementById("switch-to-dv2");
     const switchContact = document.getElementById("switch-contact");
     const dv1CurrentNote = document.getElementById("dv1-current-note");
-    const dv2CurrentNote = document.getElementById("dv2-current-note");
     const zaloScreen = document.getElementById("zalo-block-screen");
     const zaloExternalLink = document.getElementById("zalo-external-link");
     const lockScreen = document.getElementById("security-lock");
@@ -649,26 +622,22 @@ body.is-hard-locked #security-lock * {
     function getUrlByChoice(choice) {
         const val = String(choice || "").trim();
         if (val === "1") return LINK_WEB_CHINH;
-        if (val === "2") return LINK_WEB_PHU;
         return "";
     }
 
     function getChoiceByUrl(targetUrl) {
-        if (targetUrl === LINK_WEB_PHU) return "2";
         if (targetUrl === LINK_WEB_CHINH) return "1";
         return "";
     }
 
     function getHashByUrl(targetUrl) {
         if (targetUrl === LINK_WEB_CHINH) return "#1";
-        if (targetUrl === LINK_WEB_PHU) return "#2";
         return "";
     }
 
     function getUrlFromHash() {
         const h = (window.location.hash || "").trim();
         if (h === "#1") return LINK_WEB_CHINH;
-        if (h === "#2") return LINK_WEB_PHU;
         return "";
     }
 
@@ -701,15 +670,13 @@ body.is-hard-locked #security-lock * {
     function updateSwitchBubble(choice) {
         if (!bubbleWrap) return;
         const current = String(choice || "").trim();
-        if (current !== "1" && current !== "2") {
+        if (current !== "1") {
             bubbleWrap.classList.remove("active");
             closeSwitchMenu();
             return;
         }
-        if (dv1CurrentNote) dv1CurrentNote.textContent = current === "1" ? "Đang sử dụng" : "";
-        if (dv2CurrentNote) dv2CurrentNote.textContent = current === "2" ? "Đang sử dụng" : "";
-        if (switchToDv1) switchToDv1.classList.toggle("current", current === "1");
-        if (switchToDv2) switchToDv2.classList.toggle("current", current === "2");
+        if (dv1CurrentNote) dv1CurrentNote.textContent = "Đang sử dụng";
+        if (switchToDv1) switchToDv1.classList.add("current");
         bubbleWrap.classList.add("active");
     }
 
@@ -822,7 +789,6 @@ body.is-hard-locked #security-lock * {
     }
 
     if (btnChoice1) btnChoice1.addEventListener("click", function () { openServiceByChoice("1", { updateHash:true, forceReload:true }); });
-    if (btnChoice2) btnChoice2.addEventListener("click", function () { openServiceByChoice("2", { updateHash:true, forceReload:true }); });
 
     if (bubbleEl) {
         bubbleEl.addEventListener("click", function (e) {
@@ -843,13 +809,6 @@ body.is-hard-locked #security-lock * {
         });
     }
 
-    if (switchToDv2) {
-        switchToDv2.addEventListener("click", function () {
-            if (violationDetected || isAlreadyLocked() || isZaloInAppBrowser()) return;
-            closeSwitchMenu();
-            if (activeChoice !== "2") openServiceByChoice("2", { updateHash:true, forceReload:true });
-        });
-    }
 
     if (switchContact) {
         switchContact.addEventListener("click", function () {
@@ -868,8 +827,9 @@ body.is-hard-locked #security-lock * {
         const hashUrl = getUrlFromHash();
         if (!hashUrl) { showServiceHub(); return; }
         if (hashUrl !== activeAppUrl) {
-            const choice = getChoiceByUrl(hashUrl) || "1";
-            openServiceByChoice(choice, { updateHash:false, forceReload:true });
+            const choice = getChoiceByUrl(hashUrl);
+            if (choice === "1") openServiceByChoice(choice, { updateHash:false, forceReload:true });
+            else showServiceHub();
         }
     }
 
@@ -950,8 +910,9 @@ body.is-hard-locked #security-lock * {
     } else {
         const initialUrl = getUrlFromHash();
         if (initialUrl) {
-            const initialChoice = getChoiceByUrl(initialUrl) || "1";
-            openServiceByChoice(initialChoice, { updateHash:false });
+            const initialChoice = getChoiceByUrl(initialUrl);
+            if (initialChoice === "1") openServiceByChoice(initialChoice, { updateHash:false });
+            else showServiceHub();
         } else {
             showServiceHub();
         }
