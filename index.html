@@ -19,10 +19,6 @@
 <link rel="shortcut icon" type="image/jpeg" href="/favicon.jpg">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpg">
 
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
-
 <style>
 *, *::before, *::after {
     margin:0;
@@ -198,22 +194,6 @@ body {
 }
 
 #app-frame.active {
-    display:block;
-}
-
-#web2-inner-host {
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:40;
-    width:100%;
-    height:100%;
-    height:100dvh;
-    overflow-y:auto;
-    background:#f4f4f6;
-}
-
-#web2-inner-host.active {
     display:block;
 }
 
@@ -475,8 +455,6 @@ body.is-hard-locked #security-lock * {
 
 <iframe id="app-frame" title="SƠN PREMIUM ORDER" allow="camera; microphone; geolocation; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
-<div id="web2-inner-host" aria-label="Web 2 - Sơn Premium Order"></div>
-
 <div id="quick-switch-wrap" aria-label="Chuyển đổi dịch vụ">
     <div id="quick-switch-menu" aria-label="Danh sách dịch vụ">
         <button type="button" class="switch-menu-item" id="switch-to-dv1">
@@ -529,201 +507,17 @@ body.is-hard-locked #security-lock * {
     </div>
 </div>
 
-<template id="web2-template">
-  <style>
-    #web2-inner-host .watermark-layer { position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 9999; display: flex; flex-wrap: wrap; justify-content: space-around; align-content: space-around; transform: rotate(-28deg); opacity: 0.032; user-select: none; animation: bgWatermarkScroll 28s linear infinite; }
-    #web2-inner-host .watermark-text { font-size: 14px; font-weight: 800; color: #161823; letter-spacing: 1.5px; padding: 30px 38px; white-space: nowrap; }
-    @keyframes bgWatermarkScroll { 0% { transform: rotate(-28deg) translate(0, 0); } 100% { transform: rotate(-28deg) translate(-150px, -150px); } }
-    #web2-inner-host .app-shell { max-width: 440px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, #ffffff 0%, #f6f6f8 22%, #f2f2f5 100%); position: relative; box-shadow: 0 0 30px rgba(0,0,0,0.08); font-size: 13px; }
-    #web2-inner-host .app-shell.pc-ui-mode { max-width: 100%; width: 100%; height: 100vh; margin: 0; border-radius: 0; overflow: hidden; font-size: 15px; }
-    #web2-inner-host .pc-layout-container { display: none; }
-    #web2-inner-host .app-shell.pc-ui-mode .pc-layout-container.pc-active { display: grid; grid-template-columns: 285px minmax(0, 1fr); width: 100%; height: 100vh; overflow: hidden; }
-    #web2-inner-host .pc-sidebar { background: #0f172a; color: #e2e8f0; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100vh; overflow-y: auto; }
-    #web2-inner-host .pc-menu-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    #web2-inner-host .pc-menu-item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 13px; font-size: 14px; font-weight: 700; color: #cbd5e1; cursor: pointer; border: none; background: transparent; text-align: left; }
-    #web2-inner-host .pc-menu-item.active { background: linear-gradient(135deg, #fe2c55 0%, #e11d48 100%); color: #fff; }
-    #web2-inner-host .pc-main-area { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-    #web2-inner-host .pc-topbar { background: #fff; border-bottom: 1px solid #ececee; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
-    #web2-inner-host .pc-content-body { padding: 22px 24px 36px; flex: 1; overflow-y: auto; }
-    #web2-inner-host .pc-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-    #web2-inner-host .pc-kpi-card { background: #fff; border: 1px solid #ececee; border-radius: 16px; padding: 16px; }
-    #web2-inner-host .pc-panel-card { background: #fff; border: 1px solid #ececee; border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; }
-    #web2-inner-host .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 14px; background: linear-gradient(135deg, #fe2c55 0%, #e11d48 100%); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
-  </style>
-
-  <div class="watermark-layer" id="w2WatermarkLayer"></div>
-  <div class="toast-alert" id="w2ToastAlert"><i class="fa-solid fa-circle-check" style="color:#25f4ee;"></i> <span id="w2ToastText"></span></div>
-
-  <div class="app-shell theme-dd-tiktok" id="w2MainAppShell">
-    <div id="w2LoginScreen" style="min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:22px;">
-      <div class="login-hero-card">
-        <div class="brand-logo-wrap">
-          <img src="/favicon.jpg" alt="Logo S.O.N" class="brand-logo-img">
-        </div>
-        <div class="brand-title-static">SƠN PREMIUM ORDER</div>
-        <div class="brand-sub">Hệ thống tra cứu &amp; Đặt đơn hàng (Web 2)</div>
-
-        <div class="input-group">
-          <label>ID Đăng nhập (Nickname / User ID)</label>
-          <div class="input-wrapper">
-            <i class="fa-solid fa-user input-icon-left"></i>
-            <input type="text" id="w2LoginId" placeholder="Nhập Nickname hoặc ID...">
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label>Mật khẩu</label>
-          <div class="input-wrapper">
-            <i class="fa-solid fa-lock input-icon-left"></i>
-            <input type="password" id="w2LoginPass" placeholder="Nhập mật khẩu...">
-          </div>
-        </div>
-
-        <button class="btn-primary" id="w2BtnLogin" onclick="w2HandleLogin()">ĐĂNG NHẬP</button>
-        <div class="error-msg" id="w2LoginError"></div>
-      </div>
-    </div>
-
-    <div id="w2ModeSelectScreen" style="display:none; min-height:100vh; flex-direction:column; justify-content:center; padding:24px 20px;">
-      <div class="mode-welcome-header">
-        <div class="mode-user-pill">
-          <i class="fa-solid fa-circle-user" style="color:#fe2c55;"></i>
-          <span>Xin chào, <b id="w2SelectModeUserName">---</b></span>
-        </div>
-        <h2>VUI LÒNG CHỌN DỊCH VỤ</h2>
-        <p>Chọn dịch vụ bạn muốn truy cập bên dưới</p>
-      </div>
-      <div class="mode-cards-grid">
-        <div class="mode-choice-card card-datdon" onclick="w2SelectAppMode('DAT_DON')">
-          <div class="mode-icon-box"><i class="fa-solid fa-box-open"></i></div>
-          <div class="mode-info">
-            <span class="mode-tag">Dịch Vụ Đặt Đơn</span>
-            <h3>ĐẶT ĐƠN HỘ</h3>
-            <p>Tra cứu chi tiết đơn hàng đặt hộ &amp; Tham gia MiniGame XSMB nhận thưởng</p>
-          </div>
-          <div class="mode-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-        </div>
-        <div class="mode-choice-card card-htms" onclick="w2SelectAppMode('HTMS_SPO')">
-          <div class="mode-icon-box"><i class="fa-solid fa-wallet"></i></div>
-          <div class="mode-info">
-            <span class="mode-tag">Dịch Vụ Hoàn Tiền</span>
-            <h3>HTMS SPO</h3>
-            <p>Tạo link hoàn tiền Shopee/Lazada/TikTok &amp; Theo dõi quyết toán</p>
-          </div>
-          <div class="mode-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="w2DashboardScreen" style="display:none; padding-bottom:84px;">
-      <div class="top-header">
-        <div class="brand-badge">
-          <img src="/favicon.jpg" alt="Logo" style="width:22px; height:22px; border-radius:50%; object-fit:cover;">
-          SƠN PREMIUM ORDER
-        </div>
-        <div class="header-actions">
-          <button class="icon-btn" onclick="w2LoadDashboard(true)" title="Làm mới"><i class="fa-solid fa-arrows-rotate"></i></button>
-          <button class="icon-btn" onclick="w2Logout()" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></button>
-        </div>
-      </div>
-      <div class="p-3">
-        <div class="glass-balance-card mb-3">
-          <div class="balance-label"><span>Tổng Công Trả (Đặt Đơn)</span><span id="w2DdUserLabel">---</span></div>
-          <div class="balance-amount" id="w2DdTotalComm">0đ</div>
-          <div class="balance-footer">
-            <span>Đã duyệt: <b id="w2DdApproved">0đ</b></span>
-            <span>Quyết toán: <b id="w2DdSettled">0đ</b></span>
-          </div>
-        </div>
-        <div class="mg-card-luxury mb-3">
-          <div class="mg-card-title"><i class="fa-solid fa-ticket" style="color:#fe2c55;"></i> Lượt MiniGame XSMB: <b id="w2DdTurns" style="margin-left:4px; color:#fe2c55;">0</b> lượt</div>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="w2PredInput" placeholder="Nhập số dự đoán (vd: 08 68)" style="flex:1; padding:9px 12px; border-radius:10px; border:1.5px solid #e4e4e7;">
-            <button type="button" onclick="w2SubmitPred()" style="background:#fe2c55; color:#fff; border:none; padding:0 14px; border-radius:10px; font-weight:800; cursor:pointer;">Gửi</button>
-          </div>
-        </div>
-        <div id="w2DdOrderList" class="order-list" style="padding:0;"></div>
-      </div>
-      <div class="bottom-nav">
-        <div class="nav-item active" onclick="w2SelectAppMode('DAT_DON')"><i class="fa-solid fa-house"></i><span>Đặt đơn</span></div>
-        <div class="nav-item" onclick="w2SelectAppMode('HTMS_SPO')"><i class="fa-solid fa-wallet"></i><span>HTMS</span></div>
-        <div class="nav-item" onclick="w2Logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Thoát</span></div>
-      </div>
-    </div>
-
-    <div id="w2HtmsScreen" style="display:none; padding-bottom:84px;">
-      <div class="top-header">
-        <div class="brand-badge">SPO HOÀN TIỀN</div>
-        <div class="header-actions">
-          <button class="icon-btn" onclick="w2LoadHtms(true)" title="Làm mới"><i class="fa-solid fa-arrows-rotate"></i></button>
-          <button class="icon-btn" onclick="w2Logout()" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></button>
-        </div>
-      </div>
-      <div class="p-3">
-        <div class="link-converter-card">
-          <div class="converter-title-text" style="margin-bottom:10px;">
-            <h3>Tạo link hoàn tiền</h3>
-            <p>Dán link Shopee / TikTok / Lazada để tạo link hoàn tiền</p>
-          </div>
-          <div class="converter-input-container">
-            <input type="text" id="w2ConvertUrl" class="converter-input-box" placeholder="Dán link sản phẩm vào đây...">
-          </div>
-          <button type="button" class="btn-convert-action" onclick="w2ConvertLink()">✨ Tạo link hoàn tiền</button>
-          <div id="w2ConvertResultWrap" style="display:none; margin-top:10px;">
-            <textarea id="w2ConvertResultOut" class="result-link-text" rows="2" readonly></textarea>
-            <button type="button" class="btn-res-copy" style="width:100%;" onclick="w2CopyConvert()">SAO CHÉP LINK</button>
-          </div>
-        </div>
-        <div id="w2HtmsOrderList" class="htms-surface-card rounded-2xl divide-y divide-slate-100"></div>
-      </div>
-      <div class="bottom-nav">
-        <div class="nav-item" onclick="w2SelectAppMode('DAT_DON')"><i class="fa-solid fa-box-open"></i><span>Đặt đơn</span></div>
-        <div class="nav-item active" onclick="w2SelectAppMode('HTMS_SPO')"><i class="fa-solid fa-wallet"></i><span>HTMS</span></div>
-        <div class="nav-item" onclick="w2Logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Thoát</span></div>
-      </div>
-    </div>
-
-    <div id="w2PcContainer" class="pc-layout-container">
-      <aside class="pc-sidebar">
-        <div>
-          <div style="font-size:16px; font-weight:900; color:#fff; margin-bottom:16px;">SƠN PREMIUM • WEB 2</div>
-          <nav class="pc-menu-list">
-            <button type="button" class="pc-menu-item active" id="w2PcMenuDd" onclick="w2SelectAppMode('DAT_DON')"><i class="fa-solid fa-boxes-stacked"></i><span>Đặt Đơn Hộ</span></button>
-            <button type="button" class="pc-menu-item" id="w2PcMenuHtms" onclick="w2SelectAppMode('HTMS_SPO')"><i class="fa-solid fa-link"></i><span>HTMS &amp; Tạo Link</span></button>
-          </nav>
-        </div>
-        <div>
-          <div id="w2PcUserLabel" style="font-size:13px; font-weight:800; color:#fff; margin-bottom:10px;">---</div>
-          <button type="button" onclick="w2Logout()" style="width:100%; background:rgba(239,68,68,0.2); color:#fca5a5; border:none; padding:9px; border-radius:10px; font-weight:700; cursor:pointer;">Đăng xuất</button>
-        </div>
-      </aside>
-      <div class="pc-main-area">
-        <header class="pc-topbar">
-          <div id="w2PcTitle" style="font-size:18px; font-weight:900; color:#0f172a;">Bảng Điều Khiển Web 2</div>
-          <button type="button" onclick="w2RefreshCurrentMode()" style="background:#0f172a; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-arrows-rotate"></i> Làm mới</button>
-        </header>
-        <main class="pc-content-body" id="w2PcBody"></main>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script>
 (function () {
-    const APPS_SCRIPT_API_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+    const SPO_API_ENDPOINT = "/api/spo";
 
-    function createGasHttpBridge(apiUrl) {
+    function createGasHttpBridge(endpoint) {
         function invoke(methodName, args) {
             return new Promise(function (resolve, reject) {
-                const payload = { action: methodName, params: args || {} };
-                if (!apiUrl || apiUrl.indexOf("YOUR_DEPLOYMENT_ID") !== -1) {
-                    reject(new Error("Chưa cấu hình APPS_SCRIPT_API_URL trỏ tới Google Apps Script Web App."));
-                    return;
-                }
-                fetch(apiUrl, {
+                fetch(endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload),
+                    body: JSON.stringify({ action: methodName, params: args || {} }),
                     redirect: "follow"
                 })
                 .then(function (resp) { return resp.text(); })
@@ -731,7 +525,7 @@ body.is-hard-locked #security-lock * {
                     try {
                         resolve(JSON.parse(txt));
                     } catch (e) {
-                        reject(new Error("Phản hồi từ Apps Script không phải JSON hợp lệ."));
+                        reject(new Error("Phản hồi từ /api/spo không phải JSON hợp lệ."));
                     }
                 })
                 .catch(function (err) {
@@ -740,26 +534,26 @@ body.is-hard-locked #security-lock * {
             });
         }
 
-        const proxyTarget = {};
-        return new Proxy(proxyTarget, {
+        const signatureMap = {
+            loginUser: ["userId", "password"],
+            restoreSessionUser: ["tokenOrUserId", "fallbackMode"],
+            updateServerSessionMode: ["token", "mode"],
+            deleteServerSessionToken: ["token"],
+            getOrdersAndTurns: ["userId", "forceRefresh"],
+            getHtmsOrdersData: ["username", "forceRefresh"],
+            getHtmsSpoOrders: ["username"],
+            submitMultiPredictions: ["userId", "numbersArray"],
+            getMiniGameConfig: ["userId"],
+            CONVERT_LINK_DETAIL: ["username", "link"]
+        };
+
+        return new Proxy({}, {
             get: function (_t, prop) {
                 const fnName = String(prop);
                 return function (...callArgs) {
                     let successCb = null;
                     let failureCb = null;
                     const paramMap = {};
-                    const signatureMap = {
-                        loginUser: ["userId", "password"],
-                        restoreSessionUser: ["tokenOrUserId", "fallbackMode"],
-                        updateServerSessionMode: ["token", "mode"],
-                        deleteServerSessionToken: ["token"],
-                        getOrdersAndTurns: ["userId", "forceRefresh"],
-                        getHtmsOrdersData: ["username", "forceRefresh"],
-                        getHtmsSpoOrders: ["username"],
-                        submitMultiPredictions: ["userId", "numbersArray"],
-                        getMiniGameConfig: ["userId"],
-                        CONVERT_LINK_DETAIL: ["username", "link"]
-                    };
                     const keys = signatureMap[fnName] || [];
                     keys.forEach(function (k, idx) {
                         if (idx < callArgs.length) paramMap[k] = callArgs[idx];
@@ -789,7 +583,7 @@ body.is-hard-locked #security-lock * {
     if (!window.google || !window.google.script || !window.google.script.run) {
         window.google = window.google || {};
         window.google.script = window.google.script || {};
-        window.google.script.run = createGasHttpBridge(APPS_SCRIPT_API_URL);
+        window.google.script.run = createGasHttpBridge(SPO_API_ENDPOINT);
     }
 
     const LOCK_STORAGE_KEY = "SPO_SECURITY_LOCKED_V1";
@@ -808,20 +602,30 @@ body.is-hard-locked #security-lock * {
         data: [110,104,117,104,34,97,56,62,103,76,64,82,106,82,110,98,69,62,65,32,66,96,125,101,108,56,110,74,99,60,70,88,84,100,75,98,59]
     };
 
-    const WEB2_INTERNAL_TOKEN = "INTERNAL_WEB2_SPO";
+    const _d1 = {
+        key: 5,
+        data: [104,102,105,102,100,113,117,59,109,97,109,103,58,55,103,109,105,103,118,58,113,110,118,108,113,119,109,118,55,55,123,113,109,110,110,106]
+    };
+    const _d2 = {
+        key: 9,
+        data: [59,56,115,58,106,57,61,105,120,122,126,120,125,63,60,115,59,120,57,105,125,58,61,103,60,117,105,126,117,127,105,59,116,104,105,116]
+    };
+    const _d3 = {
+        key: 12,
+        data: [105,113,101,105,58,123,58,62,125,84,78,79,88,82,91,89,68,62,67,60,70,96,123,111,116,58,125,79,111,56,74,73,83,104,76,122,63]
+    };
 
     function _gm(part) {
         return part.data.map(code => String.fromCharCode(code ^ part.key)).reverse().join("");
     }
 
     const LINK_WEB_CHINH = _gm(_c1) + _gm(_c2) + _gm(_c3);
-    const LINK_WEB_PHU = WEB2_INTERNAL_TOKEN;
+    const LINK_WEB_PHU = _gm(_d1) + _gm(_d2) + _gm(_d3);
 
     const hubEl = document.getElementById("service-hub");
     const btnChoice1 = document.getElementById("btn-choice-1");
     const btnChoice2 = document.getElementById("btn-choice-2");
     const frame = document.getElementById("app-frame");
-    const web2Host = document.getElementById("web2-inner-host");
     const bubbleWrap = document.getElementById("quick-switch-wrap");
     const bubbleEl = document.getElementById("quick-switch-bubble");
     const switchMenu = document.getElementById("quick-switch-menu");
@@ -841,16 +645,6 @@ body.is-hard-locked #security-lock * {
     let monitorTimer = null;
     let activeAppUrl = "";
     let activeChoice = "";
-    let web2Mounted = false;
-
-    function mountWeb2IfNeeded() {
-        if (web2Mounted || !web2Host) return;
-        const tpl = document.getElementById("web2-template");
-        if (!tpl) return;
-        web2Host.appendChild(tpl.content.cloneNode(true));
-        web2Mounted = true;
-        initWeb2App();
-    }
 
     function getUrlByChoice(choice) {
         const val = String(choice || "").trim();
@@ -939,7 +733,6 @@ body.is-hard-locked #security-lock * {
         const isIOS = /iphone|ipad|ipod/.test(ua);
 
         if (hubEl) hubEl.classList.add("hidden");
-        if (web2Host) web2Host.classList.remove("active");
         if (frame) {
             frame.classList.remove("active");
             frame.removeAttribute("src");
@@ -992,24 +785,12 @@ body.is-hard-locked #security-lock * {
             frame.classList.remove("active");
             frame.removeAttribute("src");
         }
-        if (web2Host) web2Host.classList.remove("active");
         if (bubbleWrap) bubbleWrap.classList.remove("active");
         closeSwitchMenu();
         if (hubEl) hubEl.classList.remove("hidden");
     }
 
     function loadFrameUrl(targetUrl, forceReload) {
-        if (targetUrl === WEB2_INTERNAL_TOKEN) {
-            if (frame) {
-                frame.classList.remove("active");
-                frame.removeAttribute("src");
-            }
-            mountWeb2IfNeeded();
-            if (web2Host) web2Host.classList.add("active");
-            return;
-        }
-
-        if (web2Host) web2Host.classList.remove("active");
         if (!frame || !targetUrl) return;
         if (forceReload) {
             frame.src = "about:blank";
@@ -1032,7 +813,7 @@ body.is-hard-locked #security-lock * {
         activeAppUrl = targetUrl;
         activeChoice = val;
         if (hubEl) hubEl.classList.add("hidden");
-        if (val !== "2" && frame) frame.classList.add("active");
+        if (frame) frame.classList.add("active");
         updateSwitchBubble(val);
         if (opts.updateHash !== false) {
             syncHashWithUrl(targetUrl, !!opts.replaceState);
@@ -1113,7 +894,6 @@ body.is-hard-locked #security-lock * {
 
     function purgeDomKeepLockOnly() {
         if (hubEl) { hubEl.classList.add("hidden"); hubEl.remove(); }
-        if (web2Host) { web2Host.classList.remove("active"); web2Host.remove(); }
         if (bubbleWrap) { bubbleWrap.classList.remove("active"); bubbleWrap.remove(); }
         else if (bubbleEl) { bubbleEl.remove(); }
 
@@ -1224,191 +1004,6 @@ body.is-hard-locked #security-lock * {
             }
         }, 1000);
     }
-
-    let w2User = "";
-    let w2Mode = "";
-    let w2ConvertedLink = "";
-
-    function initWeb2App() {
-        const wm = document.getElementById("w2WatermarkLayer");
-        if (wm) {
-            let h = "";
-            for (let i = 0; i < 40; i++) h += '<div class="watermark-text">SƠN PREMIUM ORDER &bull; WEB 2</div>';
-            wm.innerHTML = h;
-        }
-        window.addEventListener("resize", w2ApplyPcLayout);
-    }
-
-    function w2Toast(msg) {
-        const el = document.getElementById("w2ToastAlert");
-        const tx = document.getElementById("w2ToastText");
-        if (!el || !tx) return;
-        tx.innerText = msg;
-        el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 2500);
-    }
-
-    function w2IsPc() {
-        return !/android|iphone|ipad|ipod|mobile|tablet/i.test(navigator.userAgent || "") && window.innerWidth >= 900;
-    }
-
-    function w2ApplyPcLayout() {
-        const shell = document.getElementById("w2MainAppShell");
-        const pc = document.getElementById("w2PcContainer");
-        const dd = document.getElementById("w2DashboardScreen");
-        const ht = document.getElementById("w2HtmsScreen");
-        if (!shell || !pc || !w2Mode) return;
-        if (w2IsPc()) {
-            shell.classList.add("pc-ui-mode");
-            pc.classList.add("pc-active");
-            if (dd) dd.style.display = "none";
-            if (ht) ht.style.display = "none";
-        } else {
-            shell.classList.remove("pc-ui-mode");
-            pc.classList.remove("pc-active");
-            if (dd) dd.style.display = w2Mode === "DAT_DON" ? "block" : "none";
-            if (ht) ht.style.display = w2Mode === "HTMS_SPO" ? "block" : "none";
-        }
-    }
-
-    window.w2HandleLogin = function () {
-        const id = (document.getElementById("w2LoginId").value || "").trim();
-        const pass = (document.getElementById("w2LoginPass").value || "").trim();
-        const err = document.getElementById("w2LoginError");
-        const btn = document.getElementById("w2BtnLogin");
-        if (!id || !pass) { err.innerText = "Vui lòng nhập đầy đủ ID và mật khẩu!"; return; }
-        err.innerText = "";
-        btn.disabled = true;
-        btn.innerText = "Đang đăng nhập...";
-        window.google.script.run
-            .withSuccessHandler(function (res) {
-                btn.disabled = false;
-                btn.innerText = "ĐĂNG NHẬP";
-                if (res && res.success) {
-                    w2User = res.userId || id;
-                    document.getElementById("w2LoginScreen").style.display = "none";
-                    document.getElementById("w2SelectModeUserName").innerText = res.nickname || w2User;
-                    document.getElementById("w2ModeSelectScreen").style.display = "flex";
-                } else {
-                    err.innerText = (res && res.message) || "Đăng nhập thất bại!";
-                }
-            })
-            .withFailureHandler(function (e) {
-                btn.disabled = false;
-                btn.innerText = "ĐĂNG NHẬP";
-                err.innerText = "Lỗi kết nối: " + (e && e.message ? e.message : String(e));
-            })
-            .loginUser(id, pass);
-    };
-
-    window.w2SelectAppMode = function (mode) {
-        w2Mode = mode;
-        document.getElementById("w2ModeSelectScreen").style.display = "none";
-        const pcLabel = document.getElementById("w2PcUserLabel");
-        if (pcLabel) pcLabel.innerText = w2User;
-        document.getElementById("w2PcMenuDd").classList.toggle("active", mode === "DAT_DON");
-        document.getElementById("w2PcMenuHtms").classList.toggle("active", mode === "HTMS_SPO");
-        w2ApplyPcLayout();
-        if (mode === "DAT_DON") w2LoadDashboard(true);
-        else w2LoadHtms(true);
-    };
-
-    window.w2RefreshCurrentMode = function () {
-        if (w2Mode === "HTMS_SPO") w2LoadHtms(true);
-        else w2LoadDashboard(true);
-    };
-
-    window.w2LoadDashboard = function (force) {
-        if (!w2User) return;
-        window.google.script.run
-            .withSuccessHandler(function (res) {
-                if (!res || !res.success) return;
-                document.getElementById("w2DdUserLabel").innerText = "ID: " + w2User;
-                document.getElementById("w2DdTotalComm").innerText = (res.stats && res.stats.totalCommission) || "0đ";
-                document.getElementById("w2DdApproved").innerText = (res.stats && res.stats.totalApproved) || "0đ";
-                document.getElementById("w2DdSettled").innerText = (res.stats && res.stats.totalSettled) || "0đ";
-                document.getElementById("w2DdTurns").innerText = String(res.turns || 0);
-                const listEl = document.getElementById("w2DdOrderList");
-                const orders = res.orders || [];
-                listEl.innerHTML = orders.length ? orders.map(o =>
-                    `<div class="order-card"><div class="product-name">${String(o.tenSanPham || "Sản phẩm")}</div><div style="font-size:11px; color:#64748b;">Mã: <b>${String(o.maVanDon || "---")}</b> • Công trả: <b style="color:#fe2c55;">${String(o.congTra || "0đ")}</b> • ${String(o.tinhTrang || "")}</div></div>`
-                ).join("") : '<div style="text-align:center; padding:16px; color:#64748b;">Chưa có đơn hàng đặt hộ.</div>';
-                if (w2IsPc() && w2Mode === "DAT_DON") {
-                    document.getElementById("w2PcBody").innerHTML =
-                        `<div class="pc-kpi-grid"><div class="pc-kpi-card"><div>Tổng công trả</div><div style="font-size:20px; font-weight:900;">${res.stats.totalCommission}</div></div><div class="pc-kpi-card"><div>Đã duyệt</div><div style="font-size:20px; font-weight:900;">${res.stats.totalApproved}</div></div><div class="pc-kpi-card"><div>Đã quyết toán</div><div style="font-size:20px; font-weight:900;">${res.stats.totalSettled}</div></div><div class="pc-kpi-card"><div>Lượt XSMB</div><div style="font-size:20px; font-weight:900;">${res.turns || 0} lượt</div></div></div>` +
-                        `<div class="pc-panel-card"><div style="font-weight:800; margin-bottom:10px;">Đơn hàng đặt hộ (${orders.length})</div>${listEl.innerHTML}</div>`;
-                }
-            })
-            .getOrdersAndTurns(w2User, !!force);
-    };
-
-    window.w2SubmitPred = function () {
-        const raw = (document.getElementById("w2PredInput").value || "").trim();
-        const nums = raw.split(/[\s,]+/).filter(Boolean);
-        if (!nums.length) { w2Toast("Nhập ít nhất 1 số!"); return; }
-        window.google.script.run
-            .withSuccessHandler(function (res) {
-                if (res && res.success) {
-                    document.getElementById("w2PredInput").value = "";
-                    w2Toast("Gửi dự đoán thành công! Còn " + res.remainingTurns + " lượt.");
-                    w2LoadDashboard(true);
-                } else {
-                    w2Toast((res && res.message) || "Gửi thất bại!");
-                }
-            })
-            .submitMultiPredictions(w2User, nums);
-    };
-
-    window.w2LoadHtms = function (force) {
-        if (!w2User) return;
-        window.google.script.run
-            .withSuccessHandler(function (res) {
-                if (!res || !res.success) return;
-                const orders = res.orders || [];
-                const el = document.getElementById("w2HtmsOrderList");
-                el.innerHTML = orders.length ? orders.map(o =>
-                    `<div class="p-3"><div class="text-xs font-bold">${String(o.productName || "")}</div><div class="text-[11px] text-slate-500">${String(o.orderCode || "")} • ${String(o.commission || "0đ")} • ${String(o.status || "")}</div></div>`
-                ).join("") : '<div class="p-6 text-center text-xs text-slate-400">Chưa có đơn HTMS.</div>';
-                if (w2IsPc() && w2Mode === "HTMS_SPO") {
-                    document.getElementById("w2PcBody").innerHTML =
-                        `<div class="pc-panel-card"><div style="font-weight:800; margin-bottom:10px;">Tạo link hoàn tiền</div><div style="display:flex; gap:8px;"><input id="w2PcUrlInp" type="text" placeholder="Dán link sản phẩm..." style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:10px;"><button type="button" onclick="document.getElementById('w2ConvertUrl').value=document.getElementById('w2PcUrlInp').value; w2ConvertLink();" class="btn-primary" style="width:auto; padding:0 18px;">Tạo link</button></div></div>` +
-                        `<div class="pc-panel-card"><div style="font-weight:800; margin-bottom:10px;">Đơn hàng HTMS (${orders.length})</div>${el.innerHTML}</div>`;
-                }
-            })
-            .getHtmsOrdersData(w2User, !!force);
-    };
-
-    window.w2ConvertLink = function () {
-        const url = (document.getElementById("w2ConvertUrl").value || "").trim();
-        if (!/^https?:\/\//i.test(url)) { w2Toast("Vui lòng nhập link hợp lệ!"); return; }
-        window.google.script.run
-            .withSuccessHandler(function (res) {
-                if (res && res.ok && res.result) {
-                    w2ConvertedLink = res.result;
-                    document.getElementById("w2ConvertResultOut").value = res.result;
-                    document.getElementById("w2ConvertResultWrap").style.display = "block";
-                    w2Toast("Đã tạo link hoàn tiền!");
-                } else {
-                    w2Toast((res && res.error) || "Không tạo được link!");
-                }
-            })
-            .CONVERT_LINK_DETAIL(w2User, url);
-    };
-
-    window.w2CopyConvert = function () {
-        if (!w2ConvertedLink) return;
-        navigator.clipboard.writeText(w2ConvertedLink).then(() => w2Toast("Đã sao chép link!"));
-    };
-
-    window.w2Logout = function () {
-        w2User = "";
-        w2Mode = "";
-        document.getElementById("w2DashboardScreen").style.display = "none";
-        document.getElementById("w2HtmsScreen").style.display = "none";
-        document.getElementById("w2ModeSelectScreen").style.display = "none";
-        document.getElementById("w2PcContainer").classList.remove("pc-active");
-        document.getElementById("w2LoginScreen").style.display = "flex";
-    };
 })();
 </script>
 
