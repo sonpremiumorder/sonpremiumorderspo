@@ -1,60 +1,72 @@
+const GAS_WEBAPP_URL =
+  process.env.GAS_WEBAPP_URL ||
+  process.env.APPS_SCRIPT_API_URL ||
+  "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
 export default async function handler(req, res) {
-  const gasUrl = process.env.GAS_WEBAPP_URL;
-  if (!gasUrl) {
+  res.setHeader("Cache-Control", "no-store");
+
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    return res.status(200).end();
+  }
+
+  if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_DEPLOYMENT_ID")) {
     return res.status(500).json({
       success: false,
-      message: "Thiếu biến môi trường GAS_WEBAPP_URL trên Vercel"
+      ok: false,
+      message: "Chưa cấu hình GAS_WEBAPP_URL trong api/spo.js hoặc biến môi trường Vercel."
     });
   }
 
   try {
-    const isPost = req.method === "POST";
-    const sourceData = isPost
-      ? (typeof req.body === "string" ? Object.fromEntries(new URLSearchParams(req.body)) : (req.body || {}))
-      : (req.query || {});
-
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(sourceData)) {
-      if (key !== "callback" && value !== undefined && value !== null) {
-        params.append(key, String(value));
-      }
-    }
-
-    const targetUrl = isPost ? gasUrl : `${gasUrl}?${params.toString()}`;
-    const response = await fetch(targetUrl, isPost ? {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
-      },
-      body: params.toString(),
+    let targetUrl = GAS_WEBAPP_URL;
+    const fetchOptions = {
+      method: req.method,
       redirect: "follow"
-    } : {
-      method: "GET",
-      redirect: "follow"
-    });
+    };
 
-    const rawText = await response.text();
-    const trimmed = rawText.trim();
-    const jsonpMatch = trimmed.match(/^[a-zA-Z0-9_$.]+\(([\s\S]*)\);?$/);
-    const jsonPayload = jsonpMatch ? jsonpMatch[1] : trimmed;
-
-    res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.setHeader("Cache-Control", "no-store");
-
-    try {
-      const parsed = JSON.parse(jsonPayload);
-      return res.status(200).json(parsed);
-    } catch (parseErr) {
-      return res.status(502).json({
+    if (req.method === "GET") {
+      const urlObj = new URL(GAS_WEBAPP_URL);
+      const query = req.query || {};
+      Object.keys(query).forEach((key) => {
+        if (query[key] !== undefined && query[key] !== null) {
+          urlObj.searchParams.set(key, String(query[key]));
+        }
+      });
+      targetUrl = urlObj.toString();
+    } else if (req.method === "POST") {
+      const bodyPayload =
+        typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
+      fetchOptions.headers = {
+        "Content-Type": "text/plain;charset=utf-8"
+      };
+      fetchOptions.body = bodyPayload;
+    } else {
+      return res.status(405).json({
         success: false,
-        message: "Phản hồi từ Google Apps Script không phải JSON hợp lệ",
-        detail: trimmed.slice(0, 300)
+        ok: false,
+        message: "Method không được hỗ trợ."
       });
     }
+
+    const gasResponse = await fetch(targetUrl, fetchOptions);
+    const rawText = await gasResponse.text();
+
+    try {
+      const jsonData = JSON.parse(rawText);
+      return res.status(200).json(jsonData);
+    } catch (_parseErr) {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      return res.status(gasResponse.status || 200).send(rawText);
+    }
   } catch (err) {
-    return res.status(500).json({
+    return res.status(502).json({
       success: false,
-      message: err.message || "Lỗi kết nối tới Google Apps Script"
+      ok: false,
+      message: "Lỗi kết nối tới Google Apps Script: " + (err && err.message ? err.message : String(err))
     });
   }
 }
