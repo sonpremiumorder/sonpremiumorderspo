@@ -1,7 +1,7 @@
 const GAS_WEBAPP_URL =
   process.env.GAS_WEBAPP_URL ||
   process.env.APPS_SCRIPT_API_URL ||
-  "https://script.google.com/macros/s/AKfycbxvwpd61tWIBlpBdiH5uAkxDcHYvhoV4vknZVPNeS7tMZ0eLrP_XsJqZb5Uqkj4dpLN/exec";
+  "https://script.google.com/macros/s/AKfycbx8TxdyQn0s_acL1RUdYV2QnNfb_YvGe0_vl-BoGcDpBCuESklfn5hhEjKExCiuObWp/exec";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
