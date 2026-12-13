@@ -1,72 +1,16 @@
-const GAS_WEBAPP_URL =
-  process.env.GAS_WEBAPP_URL ||
-  process.env.APPS_SCRIPT_API_URL ||
-  "https://script.google.com/macros/s/AKfycbx8TxdyQn0s_acL1RUdYV2QnNfb_YvGe0_vl-BoGcDpBCuESklfn5hhEjKExCiuObWp/exec";
-
-export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-
-  if (req.method === "OPTIONS") {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    return res.status(200).end();
-  }
-
-  if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("YOUR_DEPLOYMENT_ID")) {
-    return res.status(500).json({
-      success: false,
-      ok: false,
-      message: "Chưa cấu hình GAS_WEBAPP_URL trong api/spo.js hoặc biến môi trường Vercel."
-    });
-  }
-
-  try {
-    let targetUrl = GAS_WEBAPP_URL;
-    const fetchOptions = {
-      method: req.method,
-      redirect: "follow"
-    };
-
-    if (req.method === "GET") {
-      const urlObj = new URL(GAS_WEBAPP_URL);
-      const query = req.query || {};
-      Object.keys(query).forEach((key) => {
-        if (query[key] !== undefined && query[key] !== null) {
-          urlObj.searchParams.set(key, String(query[key]));
-        }
-      });
-      targetUrl = urlObj.toString();
-    } else if (req.method === "POST") {
-      const bodyPayload =
-        typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
-      fetchOptions.headers = {
-        "Content-Type": "text/plain;charset=utf-8"
-      };
-      fetchOptions.body = bodyPayload;
-    } else {
-      return res.status(405).json({
-        success: false,
-        ok: false,
-        message: "Method không được hỗ trợ."
-      });
-    }
-
-    const gasResponse = await fetch(targetUrl, fetchOptions);
-    const rawText = await gasResponse.text();
-
-    try {
-      const jsonData = JSON.parse(rawText);
-      return res.status(200).json(jsonData);
-    } catch (_parseErr) {
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      return res.status(gasResponse.status || 200).send(rawText);
-    }
-  } catch (err) {
-    return res.status(502).json({
-      success: false,
-      ok: false,
-      message: "Lỗi kết nối tới Google Apps Script: " + (err && err.message ? err.message : String(err))
-    });
-  }
+const GAS_WEBAPP_URL = process.env.GAS_WEBAPP_URL || process.env.APPS_SCRIPT_API_URL || "https://script.google.com/macros/s/AKfycbx8TxdyQn0s_acL1RUdYV2QnNfb_YvGe0_vl-BoGcDpBCuESklfn5hhEjKExCiuObWp/exec";
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','no-store');
+ if(req.method==='OPTIONS') return res.status(204).end();
+ if(req.method!=='POST') return res.status(405).json({success:false,message:'POST required'});
+ const secret=process.env.SPO_API_SECRET;
+ if(!secret) return res.status(500).json({success:false,message:'Missing SPO_API_SECRET'});
+ try {
+   const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
+   if(!body || typeof body.action!=='string' || !Array.isArray(body.args)) return res.status(400).json({success:false,message:'Invalid request'});
+   const upstream=await fetch(GAS_WEBAPP_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:body.action,args:body.args,token:body.token,gatewaySecret:secret})});
+   const raw=await upstream.text();
+   let data; try {data=JSON.parse(raw);} catch {return res.status(502).json({success:false,message:'Apps Script did not return JSON. Check deployment and doPost.'});}
+   return res.status(upstream.ok?200:502).json(data);
+ } catch(err){return res.status(502).json({success:false,message:'Google Apps Script connection error'});}
 }
