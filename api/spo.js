@@ -1,4 +1,4 @@
-const GAS_WEBAPP_URL = process.env.GAS_WEBAPP_URL || process.env.APPS_SCRIPT_API_URL || "https://script.google.com/macros/s/AKfycbxS7qsrAl1uX8JvBOu3o7Y_dmh8NIpeUnFGucO6JztcRsgyzAF_8lr1cv5pGkgpbcr1/exec";
+const GAS_WEBAPP_URL = process.env.GAS_WEBAPP_URL || process.env.APPS_SCRIPT_API_URL || "https://script.google.com/macros/s/AKfycbyZvNipHsExAUyOhSURPlM-AmqLmtbZglyeqE5gJc5qZYA2oDqc1YKs4gFbxsJvvEld/exec";
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method==='OPTIONS') return res.status(204).end();
